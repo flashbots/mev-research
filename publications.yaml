@@ -20,6 +20,11 @@
 # Quote any value containing ": " (e.g. title: 'A: B'), or YAML will not parse.
 
 - category: Post
+  title: Do bid cancellations matter?
+  date: 2026-11-24
+  authors: Bruno Mazorra (Flashbots), Burak Öz (Flashbots)
+  url: https://ethresear.ch/t/do-bid-cancellations-matter/26287
+- category: Post
   title: Why Location Choice Matters
   date: 2026-08-09
   authors: Burak Öz (Flashbots), Fei Wu, Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos
