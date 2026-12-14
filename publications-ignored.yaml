@@ -68,3 +68,24 @@
 - https://arxiv.org/abs/2308.06513
 - https://arxiv.org/abs/2307.05814
 - https://collective.flashbots.net/t/prisoners-of-geography-2-0-how-protocol-shapes-where-validators-run/5308
+
+# Quintus Kilbourn's Collective posts, reviewed 2026-12 (see the team review doc)
+# July 2023 open-problem series (questions, not research; tagged open-problem on the forum)
+- https://collective.flashbots.net/t/censorship-resistance-in-pbs-heterogeneity-bft/2029
+- https://collective.flashbots.net/t/economic-censorship-resistance-in-pbs/2030
+- https://collective.flashbots.net/t/private-bidding-in-pbs-cryptography/2031
+- https://collective.flashbots.net/t/proposer-incentive-compatibility-of-private-bidding-in-pbs/2032
+- https://collective.flashbots.net/t/the-absence-of-proposer-myopia/2033
+- https://collective.flashbots.net/t/pre-execution-privacy-in-pbs/2035
+- https://collective.flashbots.net/t/latency-races-in-pbs/2047
+- https://collective.flashbots.net/t/understanding-building-in-a-continuous-time-setting/2048
+- https://collective.flashbots.net/t/revenue-allocation-in-shared-sequencing/2051
+# Trustless-TEE project pages (hub, deprecated table, workshop notes, link-only posts); the ZTEE writings posts are listed
+- https://collective.flashbots.net/t/project-t-tee-from-trusted-to-trustless-execution-environments/3541
+- https://collective.flashbots.net/t/taxonomy-of-tee-attacks/3543
+- https://collective.flashbots.net/t/destructive-hardware-trojan-detection-protocol-brainstorming/3596
+- https://collective.flashbots.net/t/autonomous-tee-manifesto/4169
+- https://collective.flashbots.net/t/qtee-searching-for-security-through-physics/4170
+# announcements and discussion prompts
+- https://collective.flashbots.net/t/ad-auctions-and-googles-lawsuit-and-mev/2156
+- https://collective.flashbots.net/t/why-tee-fail-is-bullish-for-buildernet-hardening-the-path-to-permissionless-blockbuilding/5349
