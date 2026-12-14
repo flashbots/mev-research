@@ -96,7 +96,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2025-08-04 | [The Free Option Problem in ePBS, Part II](https://collective.flashbots.net/t/the-free-option-problem-in-epbs-part-ii/5145) | Christoph Schlegel (Flashbots), Fei Wu (Flashbots), Burak Öz (Flashbots), Bruno Mazorra (Flashbots) |
 | 2025-07-23 | [An MEV Perspective on Glamsterdam](https://collective.flashbots.net/t/an-mev-perspective-on-glamsterdam/5116) | Data Always (Flashbots), Hasu (Flashbots) |
 | 2025-07-22 | [Detecting Cross-Chain Arbitrages in the Wild](https://collective.flashbots.net/t/detecting-cross-chain-arbitrages-in-the-wild/5107) | Burak Öz (Flashbots) |
-| 2025-06-27 | [Defining Geographic Decentralisation](https://collective.flashbots.net/t/geographic-decentralisation-research-directions/5040) | Phil Daian (Flashbots) |
+| 2025-06-27 | [Geographic Decentralisation Research Directions](https://collective.flashbots.net/t/geographic-decentralisation-research-directions/5040) | Quintus Kilbourn (Flashbots) |
 | 2025-06-26 | [The LVR Gap for Random Block Times](https://collective.flashbots.net/t/the-lvr-gap-for-random-block-times-a-quick-and-useful-approximation/5038) | Christoph Schlegel (Flashbots) |
 | 2025-06-19 | [Fugitive Nodes](https://collective.flashbots.net/t/fugitive-nodes/4773) | Leo Arias (Flashbots) |
 | 2025-06-19 | [RISC-V Explorations](https://collective.flashbots.net/t/risc-v/4793) | Leo Arias (Flashbots) |
