@@ -231,6 +231,7 @@ VENUES = [
     ("EUROCRYPT", r"\bEUROCRYPT\b|(?i:eurocrypt)"),
     ("ASIACRYPT", r"\bASIACRYPT\b|(?i:asiacrypt)"),
     ("TCC", r"\bTCC\b|(?i:theory of cryptography conference)"),
+    ("PKC", r"\bPKC\b"),  # acronym only: "public-key cryptography" is too common a phrase
     ("PODC", r"\bPODC\b|(?i:principles of distributed computing)"),
     ("WINE", r"\bWINE\b|(?i:web and internet economics)"),
     ("SBC", r"(?i:science of blockchain)"),
@@ -268,8 +269,8 @@ def venue(url):
         except urllib.error.HTTPError:
             pass  # not in OpenAlex (yet)
         time.sleep(1)
-    elif "eprint.iacr.org" in url:
-        page = get(url).decode("utf-8", "replace")
+    elif m := re.search(r"(?:eprint\.iacr\.org|ia\.cr)/(\d{4}/\d+)", url):  # ia.cr is ePrint's short link
+        page = get(f"https://eprint.iacr.org/{m[1]}").decode("utf-8", "replace")
         info = page[page.find("Publication info"):][:600]
         texts.append(html.unescape(re.sub(r"<[^>]+>", " ", info)))
     return next((v for v in map(venue_in, texts) if v), None)
@@ -416,6 +417,7 @@ assert venue_in("In Financial Cryptography and Data Security 2026") == "FC 2026"
 assert venue_in("https://doi.org/10.4230/LIPIcs.AFT.2024.30 Leibniz international proceedings in informatics") == "AFT 2024"
 assert venue_in("Published elsewhere. Minor revision. Advances in Financial Technologies (AFT) DOI 10.4230/LIPIcs.AFT.2026.30") == "AFT 2026"
 assert venue_in("Accepted at SysTEX 2026, co-located with EuroS&P") == "SysTEX 2026"
+assert venue_in("A major revision of an IACR publication in PKC 2025") == "PKC 2025"
 assert venue_in("Submitted to CCS 2025") is None and venue_in("12 pages, 3 figures") is None
 assert same_work("Do Ahead-of-Time Auctions Work?", "TimeBoost: Do Ahead-of-Time Auctions Work?")
 assert same_work("ZTEE: Trustless Supply Chains", "ZTEE - Trustless Supply Chains")
