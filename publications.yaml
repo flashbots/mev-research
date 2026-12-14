@@ -13,17 +13,17 @@
 #   also   another version of the same work, e.g. the long read on
 #          writings.flashbots.net for a paper, shown as a second link. One
 #          entry per work: swap url and also to change which one leads.
-# Categories: Paper (academic work, wherever published) or Post (writings,
-#   forum and ethresear.ch posts, ...). Where it appeared shows in the url.
+# Categories: Academic Papers, Flashbots Writings,
+#   Flashbots Collective Forum Posts, ethresear.ch Post
 # Tag every Flashbots-affiliated author with "(Flashbots)"; the site
-# marks exactly those.
+# underlines exactly those.
 # Quote any value containing ": " (e.g. title: 'A: B'), or YAML will not parse.
 
 - category: Post
-  title: Do bid cancellations matter?
-  date: 2026-11-24
-  authors: Bruno Mazorra (Flashbots), Burak Öz (Flashbots)
-  url: https://ethresear.ch/t/do-bid-cancellations-matter/26287
+  title: Why searchers and builders like candle auctions (and why it matters for the builder market post-Glamsterdam)
+  date: 2026-11-02
+  authors: Christoph Schlegel (Flashbots)
+  url: https://ethresear.ch/t/why-searchers-and-builders-like-candle-auctions-and-why-it-matters-for-the-builder-market-post-glamsterdam/26211
 - category: Post
   title: Why Location Choice Matters
   date: 2026-08-09
@@ -60,6 +60,7 @@
   date: 2026-02-25
   authors: Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili
   url: https://arxiv.org/abs/2602.22032
+  venue: EC 2026
 - category: Post
   title: Network Anonymized Mempools
   date: 2026-02-17
@@ -158,9 +159,9 @@
   authors: Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots)
   url: https://arxiv.org/abs/2507.02027
 - category: Post
-  title: Defining Geographic Decentralisation
+  title: Geographic Decentralisation Research Directions
   date: 2025-06-27
-  authors: Phil Daian (Flashbots)
+  authors: Quintus Kilbourn (Flashbots)
   url: https://collective.flashbots.net/t/geographic-decentralisation-research-directions/5040
 - category: Post
   title: The LVR Gap for Random Block Times
@@ -183,6 +184,7 @@
   date: 2025-04-18
   authors: Dankrad Feist, Gottfried Herold, Mark Simkin (Flashbots), Benedikt Wagner
   url: https://arxiv.org/abs/2504.13757
+  venue: CCS 2026
 - category: Post
   title: The Block Auction Arms Race
   date: 2025-03-03
@@ -210,6 +212,7 @@
   date: 2024-12-03
   authors: James Austgen, Andrés Fábrega, Mahimna Kelkar, Dani Vilardell, Sarah Allen (Flashbots), Kushal Babel, Jay Yu, Ari Juels
   url: https://arxiv.org/abs/2412.02634
+  venue: IEEE S&P 2025
 - category: Post
   title: ZTEE - Trustless Supply Chains
   date: 2024-11-08
@@ -253,7 +256,8 @@
   date: 2024-07-10
   authors: Akaki Mamageishvili, Christoph Schlegel (Flashbots), Benny Sudakov, Danning Sui (Flashbots)
   url: https://arxiv.org/abs/2407.07474
-  venue: AFT 2024
+  also: https://dl.acm.org/doi/10.1145/3840300
+  venue: AFT 2024, ACM Transactions on the Web 2026
 - category: Post
   title: Pricing Execution Rights when Rewards are Mean Reverting
   date: 2024-06-30
@@ -264,6 +268,7 @@
   date: 2024-02-15
   authors: Adam Blatchley Hansen, Jesper Buus Nielsen, Mark Simkin (Flashbots)
   url: https://ia.cr/2024/246
+  venue: PKC 2025
 - category: Post
   title: When to Sell Your Blocks
   date: 2023-12-14
@@ -351,6 +356,7 @@
   date: 2023-12-04
   authors: Christoph Schlegel (Flashbots)
   url: https://arxiv.org/abs/2312.02055
+  venue: FC DeFi 2024
 - category: Paper
   title: 'Mempool Privacy: An Economic Perspective'
   date: 2023-07-20
@@ -450,6 +456,17 @@
   authors: Christoph Schlegel (Flashbots)
   url: https://arxiv.org/abs/2609.01489
 - category: Paper
+  title: The Geography of (Concurrent) Block Proposing
+  date: 2026-10-13
+  authors: Ciamac C. Moallemi, Mallesh M. Pai, Dan Robinson, Christoph Schlegel (Flashbots)
+  url: https://arxiv.org/abs/2610.18812
+  venue: FC 2027
+- category: Paper
+  title: Path-Independent Deleveraging Rules
+  date: 2026-11-19
+  authors: Christoph Schlegel (Flashbots), Akaki Mamageishvili
+  url: https://arxiv.org/abs/2611.26623
+- category: Paper
   title: Threat Vectors and the State of the Art in Defense Methods for Security in Neurotechnology
   date: 2026-07-11
   authors: Bryce-Allen Bagley, Nathaniel Rose, Quintus Kilbourn (Flashbots), Matthew Canham
@@ -457,5 +474,41 @@
 - category: Paper
   title: Shared Sequencing and Latency Competition as a Noisy Contest
   date: 2023-10-03
-  authors: Akaki Mamageishvili, Jan Christoph Schlegel (Flashbots)
+  authors: Akaki Mamageishvili, Christoph Schlegel (Flashbots)
   url: https://arxiv.org/abs/2310.02390
+  venue: FC 2024
+- category: Post
+  title: Where the execution ticket discussion actually should start
+  date: 2024-05-17
+  authors: Quintus Kilbourn (Flashbots)
+  url: https://collective.flashbots.net/t/where-the-execution-ticket-discussion-actually-should-start/3425
+- category: Post
+  title: Dealing with spam caused by on-chain searching
+  date: 2024-05-02
+  authors: Quintus Kilbourn (Flashbots)
+  url: https://collective.flashbots.net/t/dealing-with-spam-caused-by-on-chain-searching/3381
+- category: Post
+  title: Decentralising Rollups
+  date: 2024-07-17
+  authors: Quintus Kilbourn (Flashbots)
+  url: https://collective.flashbots.net/t/decentralising-rollups/3680
+- category: Post
+  title: 'Debunking TEE FUD: A Brief Defense of The Use of TEEs in Crypto'
+  date: 2024-01-16
+  authors: Quintus Kilbourn (Flashbots), Andrew Miller (Flashbots)
+  url: https://collective.flashbots.net/t/debunking-tee-fud-a-brief-defense-of-the-use-of-tees-in-crypto/2931
+- category: Post
+  title: 'Why The World Needs Flashbots (and Crypto): A Researcher''s Take'
+  date: 2025-02-17
+  authors: Quintus Kilbourn (Flashbots)
+  url: https://collective.flashbots.net/t/why-the-world-needs-flashbots-and-crypto-a-researchers-take/4696
+- category: Post
+  title: TEEs Are The Worst They'll Ever Be
+  date: 2025-10-03
+  authors: Quintus Kilbourn (Flashbots)
+  url: https://collective.flashbots.net/t/tees-are-the-worst-theyll-ever-be/5303
+- category: Post
+  title: Do bid cancellations matter?
+  date: 2026-11-24
+  authors: Bruno Mazorra (Flashbots), Burak Öz (Flashbots)
+  url: https://ethresear.ch/t/do-bid-cancellations-matter/26287
