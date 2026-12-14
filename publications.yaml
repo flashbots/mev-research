@@ -184,6 +184,7 @@
   date: 2025-04-18
   authors: Dankrad Feist, Gottfried Herold, Mark Simkin (Flashbots), Benedikt Wagner
   url: https://arxiv.org/abs/2504.13757
+  venue: CCS 2026
 - category: Flashbots Collective Forum Posts
   title: The Block Auction Arms Race
   date: 2025-03-03
@@ -211,6 +212,7 @@
   date: 2024-12-03
   authors: James Austgen, Andrés Fábrega, Mahimna Kelkar, Dani Vilardell, Sarah Allen (Flashbots), Kushal Babel, Jay Yu, Ari Juels
   url: https://arxiv.org/abs/2412.02634
+  venue: IEEE S&P 2025
 - category: Flashbots Writings
   title: ZTEE - Trustless Supply Chains
   date: 2024-11-08
@@ -266,6 +268,7 @@
   date: 2024-02-15
   authors: Adam Blatchley Hansen, Jesper Buus Nielsen, Mark Simkin (Flashbots)
   url: https://ia.cr/2024/246
+  venue: PKC 2025
 - category: Flashbots Collective Forum Posts
   title: When to Sell Your Blocks
   date: 2023-12-14
