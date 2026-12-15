@@ -293,7 +293,6 @@ def free_copy(r):
     """A free arXiv/ePrint copy of a paper listed by its publisher's page (a DOI in its url, maybe
     paywalled), or None. Searched by title on OpenAlex, arXiv and ePrint; a hit must have the
     same title (see same_work) and share an author surname."""
-    surnames = {surname(a) for a in r["authors"].split(",")} - {""}
     title = " ".join(re.findall(r"[\w'-]+", r["title"]))  # punctuation breaks the search APIs
     hits = []  # (title, author names, url)
     works = json.loads(get("https://api.openalex.org/works?per_page=10&filter=title.search:"
@@ -310,8 +309,7 @@ def free_copy(r):
     page = get("https://eprint.iacr.org/search?title=" + urllib.parse.quote(title)).decode("utf-8", "replace")
     hits += [(html.unescape(t), html.unescape(a).split(", "), f"https://eprint.iacr.org/{id_}") for id_, t, a in re.findall(
         r'class="paperlink" href="/(\d{4}/\d+)".*?<strong>(.*?)</strong>.*?class="fst-italic">(.*?)</span>', page, re.S)]
-    return preprint(u for t, names, u in hits
-                    if same_work(t, r["title"]) and surnames & {surname(n) for n in names})
+    return preprint(u for t, names, u in hits if same_paper(r, {"title": t, "authors": ", ".join(names)}))
 
 
 STOPWORDS = {"a", "an", "the", "of", "in", "on", "for", "and", "to", "with", "is", "are", "at", "via", "from",
@@ -326,6 +324,12 @@ def same_work(a, b, threshold=0.8):
     """Titles naming the same work, e.g. "Do Ahead-of-Time Auctions Work?" vs "TimeBoost: Do Ahead-of-Time Auctions Work?"."""
     A, B = words(a), words(b)
     return bool(A and B) and len(A & B) / len(A | B) >= threshold
+
+
+def same_paper(a, b):
+    """Entries for the same paper, e.g. its arXiv and ePrint copies: same title (see same_work), a shared author."""
+    names = lambda e: {surname(n) for n in (e["authors"] or "").split(",")} - {""}
+    return same_work(a["title"], b["title"]) and bool(names(a) & names(b))
 
 
 def showcase(post, works):
@@ -350,6 +354,8 @@ def fetch(since, seen, listed=()):
                 ids = {key(e["url"]), (e["category"], norm(e["title"]))}
                 if ids & seen:
                     continue
+                if e["category"] == PAPER and any(same_paper(e, w) for w in [*listed, *new] if w["category"] == PAPER):
+                    continue  # the same paper from another source (arXiv first), or listed under another url
                 if source is discourse:
                     known = [*listed, *new]
                     if site(e["url"]) != ER and any(site(w["url"]) == ER and same_work(e["title"], w["title"]) for w in known):
@@ -411,7 +417,7 @@ def main():
     YAML.write_text(text, encoding="utf-8")
     # Papers listed by a publisher's page (maybe paywalled): link a free arXiv/ePrint copy as `also`.
     # Both files, as it only adds a link; an entry that already has `also` is left alone.
-    listed_keys = {key(u) for r in existing for u in (r["url"], r.get("also")) if u}
+    listed_keys = {key(u) for r in [*existing, *new] for u in (r["url"], r.get("also")) if u}
     copies, separate, none = [], [], []
     for f in (YAML, ROOT / "publications-manual.yaml"):
         text = f.read_text(encoding="utf-8")
@@ -496,6 +502,10 @@ assert venue_in("Submitted to CCS 2025") is None and venue_in("12 pages, 3 figur
 assert preprint(["https://doi.org/10.1/x", "https://ia.cr/2024/246", "http://arxiv.org/abs/2210.00048v2"]) == "https://arxiv.org/abs/2210.00048"
 assert preprint(["https://eprint.iacr.org/2024/246.pdf"]) == "https://eprint.iacr.org/2024/246" and preprint(["https://doi.org/10.1/x"]) is None
 assert surname("Mark Simkin (Flashbots)") == "simkin" and surname(" ") == ""
+assert same_paper({"title": "TimeBoost: Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel (Flashbots), A B"},
+                  {"title": "Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel"})
+assert not same_paper({"title": "Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel"},
+                      {"title": "Do Ahead-of-Time Auctions Work?", "authors": "Someone Else"})
 assert same_work("Do Ahead-of-Time Auctions Work?", "TimeBoost: Do Ahead-of-Time Auctions Work?")
 assert same_work("ZTEE: Trustless Supply Chains", "ZTEE - Trustless Supply Chains")
 assert not same_work("The Free Option Problem in ePBS, Part II", "The Free Option Problem of ePBS")
