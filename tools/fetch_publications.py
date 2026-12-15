@@ -33,7 +33,7 @@ FORUMS = {
 ARXIV_CATS = re.compile(r"^(cs\.(CR|GT|DC|NI|CE)|econ\.|q-fin\.)")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-YAML = ROOT / "publications.yaml"  # bot appends here; publications-manual.yaml is humans only
+YAML = ROOT / "publications.yaml"  # bot appends here; in publications-manual.yaml it only adds `also:` links
 IGNORED = ROOT / "publications-ignored.yaml"  # URLs reviewers rejected; never proposed again
 ROSTER = yaml.safe_load((ROOT / "team.yaml").read_text(encoding="utf-8"))
 
@@ -276,6 +276,44 @@ def venue(url):
     return next((v for v in map(venue_in, texts) if v), None)
 
 
+def surname(name):
+    return norm(name.replace("(Flashbots)", "")).split()[-1] if name.strip() else ""
+
+
+def preprint(urls):
+    """The arXiv or ePrint copy among `urls` (arXiv first), as a canonical link; None if neither."""
+    keys = sorted({key(u) for u in urls if key(u).startswith(("arxiv:", "eprint:"))})  # "arxiv:" < "eprint:"
+    if not keys:
+        return None
+    kind, id_ = keys[0].split(":", 1)
+    return f"https://arxiv.org/abs/{id_}" if kind == "arxiv" else f"https://eprint.iacr.org/{id_}"
+
+
+def free_copy(r):
+    """A free arXiv/ePrint copy of a paper listed by its publisher's page (a DOI in its url, maybe
+    paywalled), or None. Searched by title on OpenAlex, arXiv and ePrint; a hit must have the
+    same title (see same_work) and share an author surname."""
+    surnames = {surname(a) for a in r["authors"].split(",")} - {""}
+    title = " ".join(re.findall(r"[\w'-]+", r["title"]))  # punctuation breaks the search APIs
+    hits = []  # (title, author names, url)
+    works = json.loads(get("https://api.openalex.org/works?per_page=10&filter=title.search:"
+                           + urllib.parse.quote(title)))["results"]
+    hits += [(w["display_name"] or "", [a["author"]["display_name"] for a in w["authorships"]], l["landing_page_url"])
+             for w in works for l in w["locations"] if l.get("landing_page_url")]
+    time.sleep(1)
+    feed = ET.fromstring(get("https://export.arxiv.org/api/query?max_results=5&search_query="
+                             + urllib.parse.quote(f'ti:"{title}"')))
+    A = "{http://www.w3.org/2005/Atom}"
+    hits += [(e.findtext(A + "title") or "", [a.findtext(A + "name") or "" for a in e.iter(A + "author")],
+              e.findtext(A + "id") or "") for e in feed.iter(A + "entry")]
+    time.sleep(1)
+    page = get("https://eprint.iacr.org/search?title=" + urllib.parse.quote(title)).decode("utf-8", "replace")
+    hits += [(html.unescape(t), html.unescape(a).split(", "), f"https://eprint.iacr.org/{id_}") for id_, t, a in re.findall(
+        r'class="paperlink" href="/(\d{4}/\d+)".*?<strong>(.*?)</strong>.*?class="fst-italic">(.*?)</span>', page, re.S)]
+    return preprint(u for t, names, u in hits
+                    if same_work(t, r["title"]) and surnames & {surname(n) for n in names})
+
+
 STOPWORDS = {"a", "an", "the", "of", "in", "on", "for", "and", "to", "with", "is", "are", "at", "via", "from",
              "by", "how", "why", "what", "when", "do", "does", "paper"}
 
@@ -371,6 +409,29 @@ def main():
             text = text.replace(f"  url: {r['url']}\n", f"  url: {r['url']}\n  " + yaml.safe_dump({"venue": v}), 1)
             found.append((r, v))
     YAML.write_text(text, encoding="utf-8")
+    # Papers listed by a publisher's page (maybe paywalled): link a free arXiv/ePrint copy as `also`.
+    # Both files, as it only adds a link; an entry that already has `also` is left alone.
+    listed_keys = {key(u) for r in existing for u in (r["url"], r.get("also")) if u}
+    copies, separate, none = [], [], []
+    for f in (YAML, ROOT / "publications-manual.yaml"):
+        text = f.read_text(encoding="utf-8")
+        for r in yaml.safe_load(text) or []:
+            if (r["category"] != PAPER or r.get("also") or key(r["url"]).startswith(("arxiv:", "eprint:"))
+                    or not re.search(r"\b10\.\d{4,9}/", r["url"])):
+                continue
+            try:
+                u = free_copy(r)
+            except Exception as ex:
+                errors.append(f"free copy of {r['title']!r}: {ex!r}")
+                continue
+            if not u:
+                none.append(r)
+            elif key(u) in listed_keys:
+                separate.append((r, u))  # the preprint is its own entry: a duplicate to merge by hand
+            else:
+                text = text.replace(f"  url: {r['url']}\n", f"  url: {r['url']}\n  also: {u}\n", 1)
+                copies.append((r, u))
+        f.write_text(text, encoding="utf-8")
     for e in new:  # the other direction: a new paper or writing that a listed forum post was showcasing
         if showcased(e):
             posts = [r["url"] for r in existing if not showcased(r) and same_work(r["title"], e["title"])]
@@ -398,6 +459,19 @@ def main():
               "set `venue: preprint` on a paper to stop checking it):\n")
         for r, v in found:
             print(f"- {v}: [{r['title']}]({r['url']})")
+    if copies:
+        print("\nFree copies found for papers listed by their publisher's page (now their `also:` link):\n")
+        for r, u in copies:
+            print(f"- [{r['title']}]({r['url']}): {u}")
+    if separate:
+        print("\nFree copies already listed as separate entries: merge each pair into one entry with `also:`:\n")
+        for r, u in separate:
+            print(f"- [{r['title']}]({r['url']}) and {u}")
+    if none:
+        print("\nNo free copy found for these papers, listed by their publisher's page only "
+              "(ask the authors for an arXiv or ePrint version):\n")
+        for r in none:
+            print(f"- [{r['title']}]({r['url']}) · cc {mentions(r['authors']) or '_no team handle_'}")
     for err in errors:
         print(f"\n> ⚠️ source failed: `{err}`")
 
@@ -419,6 +493,9 @@ assert venue_in("Published elsewhere. Minor revision. Advances in Financial Tech
 assert venue_in("Accepted at SysTEX 2026, co-located with EuroS&P") == "SysTEX 2026"
 assert venue_in("A major revision of an IACR publication in PKC 2025") == "PKC 2025"
 assert venue_in("Submitted to CCS 2025") is None and venue_in("12 pages, 3 figures") is None
+assert preprint(["https://doi.org/10.1/x", "https://ia.cr/2024/246", "http://arxiv.org/abs/2210.00048v2"]) == "https://arxiv.org/abs/2210.00048"
+assert preprint(["https://eprint.iacr.org/2024/246.pdf"]) == "https://eprint.iacr.org/2024/246" and preprint(["https://doi.org/10.1/x"]) is None
+assert surname("Mark Simkin (Flashbots)") == "simkin" and surname(" ") == ""
 assert same_work("Do Ahead-of-Time Auctions Work?", "TimeBoost: Do Ahead-of-Time Auctions Work?")
 assert same_work("ZTEE: Trustless Supply Chains", "ZTEE - Trustless Supply Chains")
 assert not same_work("The Free Option Problem in ePBS, Part II", "The Free Option Problem of ePBS")
