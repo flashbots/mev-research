@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Offline test of the fetcher's paper dedup: the same paper must never be proposed twice.
+"""Offline tests of the fetcher: paper dedup (the same paper is never proposed twice), forum
+co-authors, ePrint affiliations, and a failed lookup not losing a candidate.
 
 Run:  python3 tools/test_fetch_publications.py   (no network: the sources are replaced by fixed results)
 """
@@ -15,11 +16,14 @@ def paper(title, authors, url):
     return fp.entry(fp.PAPER, title, "2026-12-01", authors, url)
 
 
-def run(arxiv=(), eprint=(), listed=()):
-    fp.writings = fp.discourse = lambda since: iter(())
-    fp.arxiv, fp.eprint = (lambda since: iter(arxiv)), (lambda since: iter(eprint))
+def run(arxiv=(), eprint=(), listed=(), forum=()):
+    """URLs fetch() proposes, with each source replaced by fixed results (no network)."""
+    def source(items):
+        return lambda since: iter([dict(e) for e in items])
+    fp.writings, fp.arxiv, fp.eprint, fp.discourse = source(()), source(arxiv), source(eprint), source(forum)
     new, errors = fp.fetch("2026-11-01", set(), listed)
     assert not errors, errors
+    run.new = new
     return [e["url"] for e in new]
 
 
@@ -37,4 +41,29 @@ assert run(arxiv=[arx], eprint=[epr, other]) == [arx["url"], other["url"]]
 assert run(arxiv=[arx], listed=[published]) == []
 # The same paper twice from one source (two arXiv ids, e.g. a resubmission): once.
 assert run(arxiv=[arx, {**arx, "url": "https://arxiv.org/abs/2611.00002"}]) == [arx["url"]]
-print("ok: fetcher dedup")
+
+# Forum post: co-authors named in the post are added; a thanks line is not authorship.
+post = fp.entry(fp.POST, "A Take on Quick Slots", "2026-11-02", "Burak Öz (Flashbots)",
+                "https://collective.flashbots.net/t/a-take-on-quick-slots/5979")
+fp.first_post = lambda url: ("collective.flashbots.net",
+    '<p>Co-authored with <a class="mention" href="/u/sarah.allen">@sarah.allen</a>, '
+    '<a class="mention" href="/u/brunomr">@BrunoMr</a>, <a class="mention" href="/u/hasu">@Hasu</a><br>'
+    'Thanks to <a class="mention" href="/u/quintus">@Quintus</a></p>')
+assert run(forum=[post]) == [post["url"]]
+assert run.new[0]["authors"] == "Burak Öz (Flashbots), Sarah Allen (Flashbots), Bruno Mazorra (Flashbots)", run.new[0]["authors"]
+assert "@Hasu" in run.new[0]["note"]
+# A post that can't be read is still proposed, with a note, and doesn't stop the source.
+def unreadable(url):
+    raise OSError("timeout")
+fp.first_post = unreadable
+assert run(forum=[post]) == [post["url"]] and "couldn't read the post" in run.new[0]["note"]
+
+# ePrint affiliations: only each author's own block counts, not "Flashbots" in the abstract.
+page = ('<div class="author"><span class="authorName">A One</span><span class="affiliation">, ZKSecurity</span></div>'
+        '<div class="author"><span class="authorName">B Two</span><span class="affiliation">, Flashbots</span></div>'
+        '<div class="author"><span class="authorName">C Three</span><span class="affiliation">, Ethereum Foundation</span></div>'
+        '<h5>Abstract</h5><p>We study MEV on Flashbots MEV-Boost.</p>')
+fp.get = lambda url, tries=5: page.encode()
+assert fp.affiliations("https://eprint.iacr.org/2026/1", ["A One", "B Two", "C Three"])[0] == \
+    {"A One": False, "B Two": True, "C Three": False}
+print("ok: fetcher dedup, forum co-authors, ePrint affiliations, failed lookups")

@@ -46,6 +46,9 @@ def norm(name):
 TEAM = {norm(n) for m in ROSTER for n in [m["name"], *m.get("aliases", [])]}
 # normalised name or alias -> GitHub handle, to @-mention authors on the PR
 GITHUB = {norm(n): m["github"] for m in ROSTER if m.get("github") for n in [m["name"], *m.get("aliases", [])]}
+# (forum, lowercased username) -> name; a member may have several usernames on one forum
+HANDLES = {(host, u.lower()): m["name"] for m in ROSTER for host, us in m.get("forums", {}).items()
+           for u in ([us] if isinstance(us, str) else us)}
 
 
 def site(url):
@@ -76,7 +79,7 @@ def affiliations(url, names):
         blocks = authors.split('ltx_role_author"')[1:]
     else:  # ePrint
         page = get(url).decode("utf-8", "replace")
-        blocks = page.split('<div class="author">')[1:]
+        blocks = [b.split("</div>")[0] for b in page.split('<div class="author">')[1:]]
     # ponytail: blocks matched to authors by position; shared footnote affiliations ("†") are missed.
     if len(blocks) != len(names) or not any(
             re.search(r'ltx_role_affiliation|ltx_author_notes|class="affiliation"', b) for b in blocks):
@@ -116,11 +119,16 @@ def get(url, tries=5):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return r.read()
-    except urllib.error.HTTPError as e:
-        if e.code not in (429, 503) or tries == 1:
+    except urllib.error.HTTPError as e:  # before URLError, its parent class
+        if e.code not in (429, 500, 502, 503, 504) or tries == 1:
             raise
-        time.sleep(int(e.headers.get("Retry-After") or 30))
-        return get(url, tries - 1)
+        wait = e.headers.get("Retry-After") or ""
+        time.sleep(int(wait) if wait.isdigit() else 30)
+    except (urllib.error.URLError, TimeoutError):
+        if tries == 1:
+            raise
+        time.sleep(30)
+    return get(url, tries - 1)
 
 
 def entry(category, title, date, authors, url, note=None):
@@ -143,7 +151,7 @@ def writings(since):
 def discourse(since):
     failed = []
     for host, cats in FORUMS.items():
-        for user, name in [(m["forums"][host], m["name"]) for m in ROSTER if host in m.get("forums", {})]:
+        for user, name in [(u, n) for (h, u), n in HANDLES.items() if h == host]:
             # search, not /topics/created-by: the latter 404s for users who hide their activity
             q = urllib.parse.quote(f"@{user} in:first after:{since} order:latest")
             # 50 topics a page: up to 1000 per member and run, far above a month's (or the
@@ -332,13 +340,31 @@ def same_paper(a, b):
     return same_work(a["title"], b["title"]) and bool(names(a) & names(b))
 
 
-def showcase(post, works):
-    """Forum posts presenting a listed paper or writing duplicate it: returns (drop, note)."""
+def first_post(url):
+    """(forum host, HTML of the topic's first post)."""
+    host, topic = re.search(r"//([^/]+)/t/(?:[^/]+/)?(\d+)", url).groups()
+    cooked = json.loads(get(f"https://{host}/t/{topic}.json"))["post_stream"]["posts"][0]["cooked"]
+    time.sleep(0.5)
+    return host, cooked
+
+
+def coauthors(host, cooked):
+    """(names, unknown @handles) of the co-authors a post names, e.g. "Co-authored with @a, @b",
+    "joint work with @a", "cowritten with @a". Only that line: a thanks line next to it is not authorship."""
+    names, unknown = [], []
+    for line in re.split(r"<br\s*/?>|</p>", cooked):
+        if re.search(r"(?i)co-?authored|co-?written|joint work|written with|together with", line):
+            for h in re.findall(r'class="mention"[^>]*>@([\w.-]+)<', line):
+                n = HANDLES.get((host, h.lower()))
+                (names if n else unknown).append(n or "@" + h)
+    return list(dict.fromkeys(names)), list(dict.fromkeys(unknown))
+
+
+def showcase(post, works, first):
+    """Forum posts presenting a listed paper or writing duplicate it: returns (drop, note).
+    `first` is the HTML of the post, to check what it links to."""
     if any(same_work(post["title"], w["title"]) for w in works):
         return True, None
-    host, topic = re.search(r"//([^/]+)/t/(?:[^/]+/)?(\d+)", post["url"]).groups()
-    first = json.loads(get(f"https://{host}/t/{topic}.json"))["post_stream"]["posts"][0]["cooked"]
-    time.sleep(0.5)
     linked = {key(html.unescape(h)) for h in re.findall(r'href="([^"]+)"', first)}
     hits = [w["title"] for w in works if key(w["url"]) in linked]
     return False, hits and f"links to {'; '.join(hits)}: a showcase of it (then drop), or separate work?"
@@ -360,7 +386,17 @@ def fetch(since, seen, listed=()):
                     known = [*listed, *new]
                     if site(e["url"]) != ER and any(site(w["url"]) == ER and same_work(e["title"], w["title"]) for w in known):
                         continue  # cross-posted: keep the ethresear.ch copy
-                    drop, e["note"] = showcase(e, [w for w in known if showcased(w)])
+                    try:  # one failed lookup must not end the whole source
+                        host, first = first_post(e["url"])
+                        drop, e["note"] = showcase(e, [w for w in known if showcased(w)], first)
+                    except Exception as ex:
+                        drop, e["note"] = False, f"couldn't read the post to check it ({ex!r}): showcase of a listed work?"
+                    else:
+                        names, unknown = coauthors(host, first)
+                        poster = e["authors"].replace(" (Flashbots)", "")
+                        e["authors"] = ", ".join([e["authors"], *(n + " (Flashbots)" for n in names if n != poster)])
+                        if unknown:
+                            e["note"] = "; ".join(filter(None, [e["note"], f"co-authors not on team.yaml: {', '.join(unknown)} (add their names)"]))
                     if drop:
                         continue
                 seen |= ids
@@ -404,14 +440,22 @@ def main():
     seen = ({key(u) for r in existing for u in (r["url"], r.get("also")) if u}
             | {(r["category"], norm(r["title"])) for r in existing})
     new, errors = fetch(since, seen | {key(u) for u in ignored}, existing)
+
+    def venue_or_none(url):  # one failed lookup must not abort the run and lose its candidates
+        try:
+            return venue(url)
+        except Exception as ex:
+            errors.append(f"venue of {url}: {ex!r}")
+            return None
+
     for e in new:
-        if e["category"] == PAPER and (v := venue(e["url"])):
+        if e["category"] == PAPER and (v := venue_or_none(e["url"])):
             e["venue"] = v
     # Listed papers not yet known to be published: did a venue appear? ("venue: preprint" opts out.)
     text = YAML.read_text(encoding="utf-8")
     found = []
     for r in yaml.safe_load(text):
-        if r["category"] == PAPER and not r.get("venue") and (v := venue(r["url"])):
+        if r["category"] == PAPER and not r.get("venue") and (v := venue_or_none(r["url"])):
             text = text.replace(f"  url: {r['url']}\n", f"  url: {r['url']}\n  " + yaml.safe_dump({"venue": v}), 1)
             found.append((r, v))
     YAML.write_text(text, encoding="utf-8")
@@ -437,6 +481,7 @@ def main():
             else:
                 text = text.replace(f"  url: {r['url']}\n", f"  url: {r['url']}\n  also: {u}\n", 1)
                 copies.append((r, u))
+                listed_keys.add(key(u))
         f.write_text(text, encoding="utf-8")
     for e in new:  # the other direction: a new paper or writing that a listed forum post was showcasing
         if showcased(e):
@@ -451,7 +496,8 @@ def main():
 
     print(f"Candidate publications since {since}, found by `tools/fetch_publications.py`.\n")
     print("Please review before merging: drop anything that isn't research, fill in missing "
-          "authors, and check the *(Flashbots)* tags. Forum posts list only the poster. "
+          "authors, and check the *(Flashbots)* tags. Forum posts list the poster and the team members the post "
+          "names as co-authors (others are flagged below the post). "
           "To reject a candidate for good, delete it and add its URL to `publications-ignored.yaml`.\n")
     for e in new:
         cc = mentions(e["authors"])
@@ -502,6 +548,9 @@ assert venue_in("Submitted to CCS 2025") is None and venue_in("12 pages, 3 figur
 assert preprint(["https://doi.org/10.1/x", "https://ia.cr/2024/246", "http://arxiv.org/abs/2210.00048v2"]) == "https://arxiv.org/abs/2210.00048"
 assert preprint(["https://eprint.iacr.org/2024/246.pdf"]) == "https://eprint.iacr.org/2024/246" and preprint(["https://doi.org/10.1/x"]) is None
 assert surname("Mark Simkin (Flashbots)") == "simkin" and surname(" ") == ""
+assert coauthors("collective.flashbots.net", 'joint work with <a class="mention" href="/u/0xsybil">@0xSybil</a> and '
+                 '<a class="mention" href="/u/x">@Stranger</a><br>Thanks to <a class="mention" href="/u/quintus">@Quintus</a>') \
+    == (["Bruno Mazorra"], ["@Stranger"])
 assert same_paper({"title": "TimeBoost: Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel (Flashbots), A B"},
                   {"title": "Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel"})
 assert not same_paper({"title": "Do Ahead-of-Time Auctions Work?", "authors": "Christoph Schlegel"},

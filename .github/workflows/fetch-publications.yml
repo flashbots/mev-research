@@ -23,7 +23,9 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python3 tools/test_fetch_publications.py  # offline; fails before anything is written
-      - run: python3 tools/fetch_publications.py ${{ inputs.since }} > "$RUNNER_TEMP/pr-body.md"
+      - run: python3 tools/fetch_publications.py ${SINCE:+"$SINCE"} > "$RUNNER_TEMP/pr-body.md"
+        env:
+          SINCE: ${{ inputs.since }}  # via env, not pasted into the shell; the script parses it as a date
       - run: cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
       # validate the result the same way the site build does
       - run: python3 tools/build_publications.py "$RUNNER_TEMP/site"
@@ -32,7 +34,9 @@ jobs:
           branch: bot/new-publications
           delete-branch: true
           sign-commits: true  # main requires signed commits
-          add-paths: publications.yaml
+          add-paths: |
+            publications.yaml
+            publications-manual.yaml
           commit-message: "publications: new candidates from monthly fetch"
           title: "New publications (monthly fetch)"
           body-path: ${{ runner.temp }}/pr-body.md

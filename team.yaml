@@ -6,7 +6,7 @@
 #
 #   name:     as it appears on papers (accents optional for matching)
 #   aliases:  other spellings used on papers
-#   forums:   Discourse username per forum
+#   forums:   Discourse username per forum (a list if they have several)
 #   github:   GitHub handle, @-mentioned on fetcher PRs listing their work
 
 - name: Burak Öz
@@ -19,7 +19,7 @@
   forums: {collective.flashbots.net: Christoph, ethresear.ch: jcschlegel}
 - name: Bruno Mazorra
   github: BrunoMazorra
-  forums: {collective.flashbots.net: 0xSybil, ethresear.ch: BrunoMazorra}
+  forums: {collective.flashbots.net: [0xSybil, BrunoMr], ethresear.ch: BrunoMazorra}
 - name: Mark Simkin
   github: msimkin
 - name: Sarah Allen
