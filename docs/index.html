@@ -152,13 +152,13 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:0}
   <div class="wrap">
     <div class="searchrow">
       <input id="search" type="search" placeholder="Search titles, authors and venues…" autocomplete="off" aria-label="Search publications">
-      <span class="count" id="count"></span>
+      <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
   </div>
 </div>
 
-<main class="wrap" id="list" aria-live="polite"></main>
+<main class="wrap" id="list"></main>
 
 <footer>
   <div class="wrap"><p id="footnote"></p></div>
