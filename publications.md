@@ -14,7 +14,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | --- | --- | --- |
 | 2026-11-19 | [Path-Independent Deleveraging Rules](https://arxiv.org/abs/2611.26623) | Christoph Schlegel (Flashbots), Akaki Mamageishvili |
 | 2026-10-13 | [The Geography of (Concurrent) Block Proposing](https://arxiv.org/abs/2610.18812) · *FC 2027* | Ciamac C. Moallemi, Mallesh M. Pai, Dan Robinson, Christoph Schlegel (Flashbots) |
-| 2026-09-23 | [No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks](https://arxiv.org/abs/2609.28115) · [also](https://x.com/boez95/status/2107121962086535449) | Lioba Heimbach, Ozan Solmaz, Burak Öz (Flashbots), Christof Ferreira Torres |
+| 2026-09-23 | [No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks](https://arxiv.org/abs/2609.28115) · *USENIX Security 2027* · [also](https://x.com/boez95/status/2107121962086535449) | Lioba Heimbach, Ozan Solmaz, Burak Öz (Flashbots), Christof Ferreira Torres |
 | 2026-09-15 | [The price of anarchy in the max-distance network creation game is not constant](https://arxiv.org/abs/2609.17395) | Christoph Schlegel (Flashbots) |
 | 2026-09-01 | [Bi-Compositional Division Rules](https://arxiv.org/abs/2609.01489) | Christoph Schlegel (Flashbots) |
 | 2026-08-09 | [SoK: Encrypted Mempools Through the MEV Lens](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22) · *AFT 2026* · [also](https://eprint.iacr.org/2026/1643) | Jonathan Passerat-Palmbach (Flashbots) |
