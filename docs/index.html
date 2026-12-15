@@ -251,7 +251,7 @@ const SOURCES = {
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const host = url => new URL(url).hostname.replace(/^www\./,"");
+const host = url => { try { return new URL(url).hostname.replace(/^www\./,""); } catch { return url; } };  // one bad url must not blank the list
 const source = url => SOURCES[host(url)] || host(url);
 
 function stamp(iso){
