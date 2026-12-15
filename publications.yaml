@@ -43,6 +43,11 @@
   url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.24
   also: https://arxiv.org/abs/2606.00720
   venue: AFT 2026
+- category: Post
+  title: 'When Ahead-of-Time Allocation Fails: The Transition to Kairos'
+  date: 2026-03-31
+  authors: Burak Öz (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili
+  url: https://collective.flashbots.net/t/when-ahead-of-time-allocation-fails-the-transition-to-kairos/5640
 - category: Paper
   title: Just-in-Time Resale in an Ahead-of-Time Auction for Faster Execution
   date: 2026-03-20
@@ -439,7 +444,7 @@
 - category: Post
   title: Trustless payments and relays
   date: 2026-06-08
-  authors: Christoph Schlegel (Flashbots)
+  authors: Christoph Schlegel (Flashbots), Bruno Mazorra (Flashbots), Minghao Pan (Flashbots)
   url: https://ethresear.ch/t/trustless-payments-and-relays/25125
 - category: Post
   title: 5 post capitalist experiments to be better infomed for MEV redistribution

@@ -64,7 +64,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 
 ## Posts
 
-53 entries.
+54 entries.
 
 | Date | Title | Authors |
 | --- | --- | --- |
@@ -72,8 +72,9 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2026-10-28 | [Why searchers and builders like candle auctions (and why it matters for the builder market post-Glamsterdam)](https://ethresear.ch/t/why-searchers-and-builders-like-candle-auctions-and-why-it-matters-for-the-builder-market-post-glamsterdam/26211) | Christoph Schlegel (Flashbots) |
 | 2026-09-03 | [A Take on Quick Slots](https://collective.flashbots.net/t/a-take-on-quick-slots/5979) | Burak Öz (Flashbots), Sarah Allen (Flashbots), Leo Arias (Flashbots), Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Data Always (Flashbots), Hasu (Flashbots), Quintus Kilbourn (Flashbots) |
 | 2026-08-09 | [Why Location Choice Matters](https://writings.flashbots.net/why-location-choice-matters) | Burak Öz (Flashbots), Fei Wu (Flashbots), Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos |
-| 2026-06-08 | [Trustless payments and relays](https://ethresear.ch/t/trustless-payments-and-relays/25125) | Christoph Schlegel (Flashbots) |
+| 2026-06-08 | [Trustless payments and relays](https://ethresear.ch/t/trustless-payments-and-relays/25125) | Christoph Schlegel (Flashbots), Bruno Mazorra (Flashbots), Minghao Pan (Flashbots) |
 | 2026-04-07 | [When Frontrunning is Alchemy](https://collective.flashbots.net/t/when-frontrunning-is-alchemy/5648) | Data Always (Flashbots) |
+| 2026-03-31 | [When Ahead-of-Time Allocation Fails: The Transition to Kairos](https://collective.flashbots.net/t/when-ahead-of-time-allocation-fails-the-transition-to-kairos/5640) | Burak Öz (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili |
 | 2026-02-17 | [Network Anonymized Mempools](https://writings.flashbots.net/network-anonymized-mempools) | _not listed_ |
 | 2026-02-14 | [decentralized building: wat do?](https://writings.flashbots.net/decentralized-building-wat-do) | _not listed_ |
 | 2025-12-19 | [How the MEV Supply Chain Reacts to Circuit Breakers](https://collective.flashbots.net/t/how-the-mev-supply-chain-reacts-to-circuit-breakers/5439) | Data Always (Flashbots) |
