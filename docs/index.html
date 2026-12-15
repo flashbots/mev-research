@@ -34,30 +34,30 @@ try { const t = localStorage.getItem("theme"); if(t) document.documentElement.da
   --bg:#fff;
   --bg-hover:#f7f6f3;
   --ink:#37352f;
-  --muted:rgba(55,53,47,.65);
-  --dim:rgba(55,53,47,.45);
+  --muted:rgba(55,53,47,.68);
+  --dim:rgba(55,53,47,.48);
   --rule:rgba(55,53,47,.16);
-  --rule-soft:rgba(55,53,47,.09);
+  --rule-soft:rgba(55,53,47,.10);
   --focus:#2eaadc;
-  --venue:#4f46c8;       /* violet tag for peer-reviewed venues; dark uses writings.flashbots.net's accent */
-  --venue-bg:#ecebfb;
+  --accent:#4f46c8;   /* Flashbots authors; dark uses writings.flashbots.net's accent */
   --serif:"CMU Serif",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --bg:#18191a;--bg-hover:#242526;--ink:#f5f6f7;  /* writings.flashbots.net dark palette */
     --muted:#bec3c9;--dim:#8d949e;
-    --rule:#444950;--rule-soft:#242526;
-    --venue:#808aff;--venue-bg:rgba(128,138,255,.12);
+    --rule:#444950;--rule-soft:#2c2e30;
+    --accent:#808aff;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#18191a;--bg-hover:#242526;--ink:#f5f6f7;  /* writings.flashbots.net dark palette */
   --muted:#bec3c9;--dim:#8d949e;
-  --rule:#444950;--rule-soft:#242526;
-  --venue:#808aff;--venue-bg:rgba(128,138,255,.12);
+  --rule:#444950;--rule-soft:#2c2e30;
+  --accent:#808aff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -69,11 +69,11 @@ body{
 a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.wrap{max-width:940px;margin:0 auto;padding:0 32px}
 
 /* ---------- top bar, as on flashbots.net ---------- */
 .topbar{border-bottom:1px solid var(--rule-soft)}
-.topbar .wrap{display:flex;align-items:center;gap:20px;height:52px;font-size:15px}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:56px;font-size:15px}
 .brand{font-size:16px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
 .brand svg{fill:currentColor}  /* the bolt, as in the writings.flashbots.net navbar */
 #theme{
@@ -83,28 +83,28 @@ a:hover{text-decoration-color:currentColor}
 #theme:hover{color:var(--ink);border-color:var(--muted)}
 
 /* ---------- masthead ---------- */
-.masthead{padding:48px 0 8px}
-.masthead h1{font-weight:700;font-size:clamp(32px,6vw,42px);line-height:1.15;margin:0 0 14px}
-.lede{color:var(--muted);margin:0;max-width:600px}
-.datalinks{font-size:14px;color:var(--dim);margin:14px 0 0}
-.datalinks a{color:var(--muted)}
+.masthead{padding:72px 0 0}
+.masthead h1{font-weight:700;font-size:clamp(34px,6vw,46px);line-height:1.1;margin:0 0 20px}
+.lede{color:var(--muted);margin:0;max-width:620px;font-size:18px;line-height:1.6}
+.legend{font-size:15px;color:var(--muted);margin:20px 0 0}
+.legend + .legend{margin-top:4px}
+.legend a{color:var(--ink)}
 
-/* ---------- controls ---------- */
+/* ---------- search, sticky under the top bar ---------- */
 .controls{
   position:sticky;top:0;z-index:10;background:var(--bg);
-  border-bottom:1px solid var(--rule-soft);padding:16px 0 12px;margin-top:24px
+  border-bottom:1px solid var(--rule-soft);padding:16px 0 12px;margin-top:32px
 }
-.searchrow{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.searchrow{display:flex;gap:16px;align-items:baseline}
+.field{position:relative;flex:1 1 240px;min-width:0;display:flex}
 #search{
-  flex:1 1 240px;min-width:0;background:transparent;color:var(--ink);
+  flex:1;min-width:0;background:transparent;color:var(--ink);
   border:0;border-bottom:1px solid var(--rule);border-radius:0;
-  padding:6px 0;font:inherit;font-size:16px
+  padding:6px 28px 6px 0;font:inherit;font-size:16px
 }
 #search::placeholder{color:var(--dim);font-style:italic}
 #search:focus{outline:none;border-bottom-color:var(--ink)}
 #search::-webkit-search-cancel-button{-webkit-appearance:none}  /* replaced by #clear */
-.field{position:relative;flex:1 1 240px;min-width:0;display:flex}
-.field #search{padding-right:28px}
 #clear{
   position:absolute;right:0;bottom:4px;width:24px;height:24px;
   background:none;border:0;border-radius:4px;color:var(--dim);
@@ -112,77 +112,59 @@ a:hover{text-decoration-color:currentColor}
 }
 #clear:hover{color:var(--ink);background:var(--bg-hover)}
 #clear[hidden]{display:none}
-.count{font-size:14px;color:var(--dim);white-space:nowrap}
-.kinds{display:flex;gap:4px;margin-top:10px;font-size:15px}
-.kind{
-  background:none;border:0;border-radius:4px;color:var(--muted);
-  font:inherit;padding:2px 8px;cursor:pointer
-}
-.kind:first-child{margin-left:-8px}
-.kind:hover{color:var(--ink);background:var(--bg-hover)}
-.kind[aria-pressed="true"]{color:var(--ink);font-weight:700}
-.kind i{font-style:normal;font-weight:400;color:var(--dim);margin-left:4px;font-size:13px}
-#kinds{display:flex;gap:4px}
-.key{margin-left:auto;align-self:center;font-size:13px;color:var(--dim)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
 
-/* ---------- timeline ---------- */
-.yearmark{
-  display:flex;align-items:baseline;gap:14px;
-  padding:32px 0 4px;font-weight:700;font-size:22px
+/* ---------- list: the year in a left column, entries to its right ---------- */
+#list{padding-top:16px}
+.year{display:grid;grid-template-columns:128px 1fr;gap:0 24px;margin-top:24px}
+.y{
+  position:sticky;top:calc(var(--controls-h,0px) + 16px);align-self:start;
+  margin:0;padding-top:26px;
+  font-weight:400;font-size:30px;line-height:1;letter-spacing:-.01em
 }
-.yearmark hr{flex:1;border:0;border-top:1px solid var(--rule-soft);margin:0}
+.rows{list-style:none;margin:0;padding:0}
+.row{padding:28px 0 30px;border-top:1px solid var(--rule-soft)}
 
-.entry{
-  display:grid;grid-template-columns:72px 1fr;gap:0 20px;
-  padding:14px 0;border-bottom:1px solid var(--rule-soft)
+/* line 1: where it appeared, when, and where to read it */
+.meta{
+  display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.4;color:var(--dim)
 }
-.entry:last-child{border-bottom:0}
-.when{font-size:14px;color:var(--muted);padding-top:3px;white-space:nowrap}
-.when small{
-  display:block;margin-top:2px;font-size:11px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--dim)
-}
-.body h2{font-weight:700;font-size:18px;line-height:1.3;margin:0 0 4px}
-.body h2 a{text-decoration:none}
-.body h2 a:hover{text-decoration:underline;text-decoration-color:var(--rule)}
-.authors{font-size:15px;color:var(--muted);margin:0 0 4px}
+.meta .venue{color:var(--ink);font-weight:700}
+.meta a{color:var(--muted);text-decoration:none}
+.meta a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule)}
+/* line 2: the title */
+.title{font-weight:400;font-size:22px;line-height:1.3;margin:0 0 10px;letter-spacing:-.005em}
+.title a{text-decoration:none}
+.title a:hover{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+/* line 3: the authors; Flashbots authors in the accent, with flashbots.net's bolt after the name */
+.authors{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 /* author names filter the list to that author */
-.author{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
-.author:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* Flashbots affiliation: flashbots.net's bolt after the name, like a paper's affiliation mark.
-   A mask, so it takes the text color in both themes. */
-.fb{color:var(--ink)}
-.fb::after,.key::before{
+.author{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.author:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.fb{color:var(--accent)}
+.author.fb:hover{color:var(--accent);text-decoration-color:currentColor}
+.fb::after{
   content:"";display:inline-block;width:.6em;height:.7em;margin-left:2px;vertical-align:.3em;
   background:currentColor;-webkit-mask:url(bolt.svg) center/contain no-repeat;mask:url(bolt.svg) center/contain no-repeat
 }
-.key::before{vertical-align:-.05em;margin:0 4px 0 0;width:.75em;height:.875em}
-.meta{font-size:14px;color:var(--dim);margin:0}
-.meta .venue{
-  font-style:italic;color:var(--venue);background:var(--venue-bg);
-  border-radius:3px;padding:1px 6px
-}
-.meta a{color:var(--muted)}
-.meta a:hover{color:var(--ink)}
-.meta .sep{margin:0 6px}
 
 .empty,.error{
   font-size:15px;color:var(--muted);background:var(--bg-hover);
   border-radius:4px;padding:16px 20px;margin:32px 0;line-height:1.6
 }
 
-footer{border-top:1px solid var(--rule-soft);margin-top:48px;padding:20px 0 56px}
+footer{border-top:1px solid var(--rule-soft);margin-top:56px;padding:24px 0 64px}
 footer p{font-size:14px;color:var(--dim);margin:0}
 
-@media (max-width:620px){
-  .wrap{padding:0 16px}
-  .masthead{padding:32px 0 4px}
-  .entry{grid-template-columns:1fr;gap:0}
-  .when{padding:0 0 4px}
-  .when small{display:inline;margin-left:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  .masthead{padding:40px 0 0}
+  .controls{margin-top:20px}
+  .year{grid-template-columns:1fr;margin-top:16px}
+  .y{position:static;padding:24px 0 12px;font-size:26px}
+  .row{padding:22px 0 24px}
+  .title{font-size:20px}
 }
 </style>
 </head>
@@ -199,8 +181,8 @@ footer p{font-size:14px;color:var(--dim);margin:0}
   <div class="wrap">
     <h1>Flashbots Research</h1>
     <p class="lede">Papers and posts by the Flashbots research team, exploring MEV market dynamics and blockchain design challenges at the intersection of economics, security, and cryptography.</p>
-    <p class="datalinks">Data: <a href="publications.json">JSON</a> · <a href="publications.csv">CSV</a></p>
-    <p class="datalinks">Open problems: <a href="https://collective.flashbots.net/tag/open-problem" target="_blank" rel="noopener">on the Flashbots Collective ↗</a></p>
+    <p class="legend">Open problems: <a href="https://collective.flashbots.net/tag/open-problem" target="_blank" rel="noopener">on the Flashbots Collective ↗</a></p>
+    <p class="legend"><span class="fb">Highlighted</span>: Flashbots affiliation at the time of writing.</p>
   </div>
 </section>
 
@@ -213,7 +195,6 @@ footer p{font-size:14px;color:var(--dim);margin:0}
       </div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
-    <div class="kinds"><span id="kinds" role="group" aria-label="Filter by kind"></span><span class="key">Flashbots author</span></div>
   </div>
 </div>
 
@@ -226,18 +207,15 @@ footer p{font-size:14px;color:var(--dim);margin:0}
 <script>
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const listEl = document.getElementById("list");
-const countEl = document.getElementById("count");
-const kindsEl = document.getElementById("kinds");
-const searchEl = document.getElementById("search");
 const themeEl = document.getElementById("theme");
+const searchEl = document.getElementById("search");
+const clearEl = document.getElementById("clear");
+const countEl = document.getElementById("count");
+const controlsEl = document.querySelector(".controls");
 
 let PUBS = [];
-let active = null;   // active kind filter, null = all
-const reviewed = p => p.venue && p.venue !== "preprint";
 
-// Category is Paper or Post; where a work appeared is shown by its source links.
-const kind = p => p.category;
-const KINDS = [["Papers","Paper"], ["Posts","Post"]];
+const reviewed = p => p.venue && p.venue !== "preprint";
 
 // Link labels by host; anything else shows its hostname.
 const SOURCES = {
@@ -250,7 +228,6 @@ const SOURCES = {
 };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
 const host = url => { try { return new URL(url).hostname.replace(/^www\./,""); } catch { return url; } };  // one bad url must not blank the list
 const source = url => SOURCES[host(url)] || host(url);
 
@@ -263,89 +240,60 @@ function stamp(iso){
 function renderAuthors(raw){
   if(!raw) return '<span style="color:var(--dim)">Authors not listed</span>';
   return raw.split(/,\s*/).map(name => {
-    const isFb = name.includes("(Flashbots)");
     const clean = esc(name.replace(/\s*\(Flashbots\)/,"").trim());
-    return `<button type="button" class="author${isFb ? " fb" : ""}" title="Show work by ${clean}">${clean}</button>`;
+    const fb = name.includes("(Flashbots)") ? " fb" : "";
+    return `<button type="button" class="author${fb}" title="Show work by ${clean}">${clean}</button>`;
   }).join(", ");
 }
 
+// Venue line: the venue if peer-reviewed, the date, then where to read it.
 function renderMeta(p){
-  const parts = [];
-  if(reviewed(p)) parts.push(`<span class="venue">${esc(p.venue)}</span>`);
+  const parts = reviewed(p) ? [`<span class="venue">${esc(p.venue)}</span>`] : [];
+  parts.push(`<span>${stamp(p.date)}</span>`);
   for(const u of [p.url, p.also].filter(Boolean))
     parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(source(u))} ↗</a>`);
-  return parts.join('<span class="sep">·</span>');
+  return parts.join("");
 }
 
 function matches(p, q){
-  if(active && kind(p) !== active) return false;
   if(!q) return true;
   return [p.title, p.authors, p.venue, source(p.url), p.also && source(p.also)]
     .join(" ").toLowerCase().includes(q);
 }
 
-// Search and kind live in the URL (?q=…&kind=papers), so a filtered view can be shared.
-function readURL(){
-  const params = new URLSearchParams(location.search);
-  searchEl.value = params.get("q") || "";
-  const k = KINDS.find(([label]) => label.toLowerCase() === params.get("kind"));
-  active = k ? k[1] : null;
-}
+// The search lives in the URL (?q=…), so a filtered view can be shared.
 function writeURL(){
-  const params = new URLSearchParams();
   const q = searchEl.value.trim();
-  if(q) params.set("q", q);
-  if(active) params.set("kind", KINDS.find(([, k]) => k === active)[0].toLowerCase());
-  const qs = params.toString();
-  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+  history.replaceState(null, "", q ? `?${new URLSearchParams({q})}` : location.pathname);
 }
 
 function render(){
   writeURL();
-  document.getElementById("clear").hidden = !searchEl.value;
+  clearEl.hidden = !searchEl.value;
   const q = searchEl.value.trim().toLowerCase();
-  const rows = PUBS.filter(p => matches(p, q));
-
-  countEl.textContent = `${rows.length} of ${PUBS.length}`;
-
-  if(!rows.length){
-    listEl.innerHTML = `<p class="empty">Nothing matches that search. Try an author's surname, or show all kinds.</p>`;
+  const pubs = PUBS.filter(p => matches(p, q));
+  countEl.textContent = `${pubs.length} of ${PUBS.length}`;
+  if(!pubs.length){
+    listEl.innerHTML = `<p class="empty">Nothing matches that search. Try an author's surname.</p>`;
     return;
   }
-
-  let html = "", year = null;
-  for(const p of rows){
+  const byYear = new Map();
+  for(const p of pubs){
     const y = p.date.slice(0,4);
-    if(y !== year){
-      year = y;
-      html += `<div class="yearmark"><span>${y}</span><hr></div>`;
-    }
-    html += `<article class="entry">
-      <div class="when">${stamp(p.date)}<small>${kind(p)}</small></div>
-      <div class="body">
-        <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
-        <p class="authors">${renderAuthors(p.authors)}</p>
+    if(!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(p);
+  }
+  let html = "";
+  for(const [y, ps] of byYear){
+    html += `<section class="year" aria-label="${y}"><h2 class="y">${y}</h2><ol class="rows">`;
+    for(const p of ps) html += `<li class="row">
         <p class="meta">${renderMeta(p)}</p>
-      </div>
-    </article>`;
+        <h3 class="title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+        <p class="authors">${renderAuthors(p.authors)}</p>
+      </li>`;
+    html += `</ol></section>`;
   }
   listEl.innerHTML = html;
-}
-
-function buildKinds(){
-  const mk = (label, value, n) => {
-    const b = document.createElement("button");
-    b.className = "kind";
-    b.type = "button";
-    b.innerHTML = `${esc(label)}<i>${n}</i>`;
-    b.setAttribute("aria-pressed", String(active === value));
-    b.onclick = () => { active = (active === value) ? null : value; buildKinds(); render(); };
-    return b;
-  };
-
-  kindsEl.innerHTML = "";
-  kindsEl.appendChild(mk("All", null, PUBS.length));
-  KINDS.forEach(([label, k]) => kindsEl.appendChild(mk(label, k, PUBS.filter(p => kind(p) === k).length)));
 }
 
 function syncTheme(){
@@ -363,32 +311,35 @@ themeEl.onclick = () => {
 };
 syncTheme();
 
+// the year labels stick just below the search bar
+const syncControlsH = () => document.documentElement.style.setProperty("--controls-h", controlsEl.offsetHeight + "px");
+syncControlsH();
+addEventListener("resize", syncControlsH);
+
 fetch("publications.json")
   .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     PUBS = data.sort((a,b) => b.date.localeCompare(a.date));
-    readURL();
-    buildKinds();
+    searchEl.value = new URLSearchParams(location.search).get("q") || "";
     render();
     const latest = PUBS[0].date.slice(0,4), oldest = PUBS[PUBS.length-1].date.slice(0,4);
     document.getElementById("footnote").innerHTML =
       `${PUBS.length} publications, ${oldest}–${latest}. Source: <a href="https://github.com/flashbots/mev-research/blob/main/publications.yaml">publications.yaml</a> in flashbots/mev-research.`;
     searchEl.addEventListener("input", render);
-    document.getElementById("clear").onclick = () => { searchEl.value = ""; render(); searchEl.focus(); };
+    clearEl.onclick = () => { searchEl.value = ""; render(); searchEl.focus(); };
     listEl.addEventListener("click", e => {
       const a = e.target.closest(".author");
       if(!a) return;
       searchEl.value = a.textContent;
       render();
-      window.scrollTo({top: listEl.offsetTop - document.querySelector(".controls").offsetHeight});
+      window.scrollTo({top: listEl.offsetTop - controlsEl.offsetHeight});
     });
   })
   .catch(err => {
     listEl.innerHTML = `<p class="error">
       Couldn't load <code>publications.json</code> (${esc(err.message)}).<br><br>
-      If you're opening this file directly from your computer, browsers block that.
       Run <code>python3 tools/build_publications.py</code>, then <code>python3 -m http.server -d docs</code>,
-      and visit <code>localhost:8000</code> instead.
+      and visit <code>localhost:8000</code>.
     </p>`;
   });
 </script>
