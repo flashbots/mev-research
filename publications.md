@@ -17,7 +17,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2026-09-23 | [No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks](https://arxiv.org/abs/2609.28115) · [also](https://x.com/boez95/status/2107121962086535449) | Lioba Heimbach, Ozan Solmaz, Burak Öz (Flashbots), Christof Ferreira Torres |
 | 2026-09-15 | [The price of anarchy in the max-distance network creation game is not constant](https://arxiv.org/abs/2609.17395) | Christoph Schlegel (Flashbots) |
 | 2026-09-01 | [Bi-Compositional Division Rules](https://arxiv.org/abs/2609.01489) | Christoph Schlegel (Flashbots) |
-| 2026-08-09 | [SoK: Encrypted Mempools Through the MEV Lens](https://eprint.iacr.org/2026/1643) · *AFT 2026* | Jonathan Passerat-Palmbach (Flashbots) |
+| 2026-08-09 | [SoK: Encrypted Mempools Through the MEV Lens](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22) · *AFT 2026* · [also](https://eprint.iacr.org/2026/1643) | Jonathan Passerat-Palmbach (Flashbots) |
 | 2026-07-11 | [Threat Vectors and the State of the Art in Defense Methods for Security in Neurotechnology](https://arxiv.org/abs/2607.10451) | Bryce-Allen Bagley, Nathaniel Rose, Quintus Kilbourn (Flashbots), Matthew Canham |
 | 2026-06-11 | [Crypto x AI, AI x Crypto: A Survey](https://arxiv.org/abs/2606.13892) | Sarah Allen (Flashbots), Pranay Anchuri, James Austgen, Maryam Bahrani, Samuel Breckenridge, Aaron Buchwald, Christian Cachin, Andrés Fábrega, Jared Fernandez, James Hsin-yu Chiang, Marwa Mouallem, Roi Bar-Zur, Neil DeSilva, Ittay Eyal, Giulia Fanti, Ari Juels, Andrew Miller (Flashbots), Christian Sillaber, Dani Vilardell, Pramod Viswanath, Wenhao Wang, Matt Weinberg, Sen Yang, Jianzhu Yao, Fan Zhang |
 | 2026-06-04 | [Competing Auctions in Intermediated Markets](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.19) · *AFT 2026* · [also](https://arxiv.org/abs/2606.06633) | Bruno Mazorra (Flashbots), Minghao Pan (Flashbots), Christoph Schlegel (Flashbots) |
@@ -44,7 +44,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2025-07-02 | [Maximal Extractable Value in Batch Auctions](https://dl.acm.org/doi/10.1145/3736252.3742581) · *EC 2025* | Mengqian Zhang, Yuhao Li, Xinyuan Sun (Flashbots), Elynn Chen, Xi Chen |
 | 2025-06-17 | [Narrowing the Gap between TEEs Threat Model and Deployment Strategies](https://arxiv.org/abs/2506.14964) · *SysTEX 2025* | Filip Rezabek (Flashbots), Jonathan Passerat-Palmbach (Flashbots), Moe Mahhouk (Flashbots), Frieder Erdmann (Flashbots), Andrew Miller (Flashbots) |
 | 2025-04-18 | [Robust Distributed Arrays: Provably Secure Networking for Data Availability Sampling](https://arxiv.org/abs/2504.13757) · *CCS 2026* | Dankrad Feist, Gottfried Herold, Mark Simkin (Flashbots), Benedikt Wagner |
-| 2025-04-14 | [Leveraging Homomorphic Encryption for Maximally Extractable Value (MEV) Mitigation: Enabling Blind Arbitrage on Decentralised Exchanges](https://fc25.ifca.ai/preproceedings/238.pdf) · *FC 2025* · [also](https://writings.flashbots.net/blind-arbitrage-fhe) | Jonathan Passerat-Palmbach (Flashbots) |
+| 2025-04-14 | [Leveraging Homomorphic Encryption for Maximally Extractable Value (MEV) Mitigation: Enabling Blind Arbitrage on Decentralised Exchanges](https://fc25.ifca.ai/preproceedings/238.pdf) · *FC 2025* | Jonathan Passerat-Palmbach (Flashbots) |
 | 2025-02-11 | [NDAI Agreements](https://arxiv.org/abs/2502.07924) | Matthew Stephenson, Andrew Miller (Flashbots), Xyn Sun (Flashbots), Bhargav Annem, Rohan Parikh |
 | 2025-01-28 | [Cross-Chain Arbitrage: The Next Frontier of MEV in Decentralized Finance](https://dl.acm.org/doi/abs/10.1145/3771566) · *SIGMETRICS 2026* · [also](https://arxiv.org/abs/2501.17335) | Burak Öz (Flashbots), Christof Ferreira Torres, Christoph Schlegel (Flashbots), Bruno Mazorra (Flashbots), Jonas Gebele, Filip Rezabek (Flashbots), Florian Matthes |
 | 2024-12-03 | [Liquefaction: Privately Liquefying Blockchain Assets](https://arxiv.org/abs/2412.02634) · *IEEE S&P 2025* | James Austgen, Andrés Fábrega, Mahimna Kelkar, Dani Vilardell, Sarah Allen (Flashbots), Kushal Babel, Jay Yu, Ari Juels |
@@ -69,16 +69,15 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | Date | Title | Authors |
 | --- | --- | --- |
 | 2026-11-24 | [Do bid cancellations matter?](https://ethresear.ch/t/do-bid-cancellations-matter/26287) | Bruno Mazorra (Flashbots), Burak Öz (Flashbots) |
-| 2026-11-02 | [Why searchers and builders like candle auctions (and why it matters for the builder market post-Glamsterdam)](https://ethresear.ch/t/why-searchers-and-builders-like-candle-auctions-and-why-it-matters-for-the-builder-market-post-glamsterdam/26211) | Christoph Schlegel (Flashbots) |
-| 2026-09-03 | [A Take on Quick Slots](https://collective.flashbots.net/t/a-take-on-quick-slots/5979) | Burak Öz (Flashbots) |
-| 2026-08-09 | [Why Location Choice Matters](https://writings.flashbots.net/why-location-choice-matters) | Burak Öz (Flashbots), Fei Wu, Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos |
+| 2026-10-28 | [Why searchers and builders like candle auctions (and why it matters for the builder market post-Glamsterdam)](https://ethresear.ch/t/why-searchers-and-builders-like-candle-auctions-and-why-it-matters-for-the-builder-market-post-glamsterdam/26211) | Christoph Schlegel (Flashbots) |
+| 2026-09-03 | [A Take on Quick Slots](https://collective.flashbots.net/t/a-take-on-quick-slots/5979) | Burak Öz (Flashbots), Sarah Allen (Flashbots), Leo Arias (Flashbots), Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Data Always (Flashbots), Hasu (Flashbots), Quintus Kilbourn (Flashbots) |
+| 2026-08-09 | [Why Location Choice Matters](https://writings.flashbots.net/why-location-choice-matters) | Burak Öz (Flashbots), Fei Wu (Flashbots), Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos |
 | 2026-06-08 | [Trustless payments and relays](https://ethresear.ch/t/trustless-payments-and-relays/25125) | Christoph Schlegel (Flashbots) |
 | 2026-04-07 | [When Frontrunning is Alchemy](https://collective.flashbots.net/t/when-frontrunning-is-alchemy/5648) | Data Always (Flashbots) |
-| 2026-03-31 | [When Ahead-of-Time Allocation Fails: The Transition to Kairos](https://collective.flashbots.net/t/when-ahead-of-time-allocation-fails-the-transition-to-kairos/5640) | Burak Öz (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili |
 | 2026-02-17 | [Network Anonymized Mempools](https://writings.flashbots.net/network-anonymized-mempools) | _not listed_ |
 | 2026-02-14 | [decentralized building: wat do?](https://writings.flashbots.net/decentralized-building-wat-do) | _not listed_ |
-| 2025-12-18 | [A Consensus Layer Client Diversity Snapshot](https://collective.flashbots.net/t/a-consensus-layer-client-diversity-snapshot/5431) | Data Always (Flashbots) |
-| 2025-12-16 | [How the MEV Supply Chain Reacts to Circuit Breakers](https://collective.flashbots.net/t/how-the-mev-supply-chain-reacts-to-circuit-breakers/5439) | Data Always (Flashbots) |
+| 2025-12-19 | [How the MEV Supply Chain Reacts to Circuit Breakers](https://collective.flashbots.net/t/how-the-mev-supply-chain-reacts-to-circuit-breakers/5439) | Data Always (Flashbots) |
+| 2025-12-16 | [A Consensus Layer Client Diversity Snapshot](https://collective.flashbots.net/t/a-consensus-layer-client-diversity-snapshot/5431) | Data Always (Flashbots) |
 | 2025-12-10 | [Trustless Payments](https://ethresear.ch/t/trustless-payments/23635) | Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots), Burak Öz (Flashbots), Luis Correia (Flashbots) |
 | 2025-11-19 | [Dynamic Penalties for ePBS](https://ethresear.ch/t/dynamic-penalties-for-epbs/23472) | Christoph Schlegel (Flashbots), Bruno Mazorra (Flashbots) |
 | 2025-11-07 | [The Geography of Block Building](https://collective.flashbots.net/t/the-geography-of-block-building/5367) | Data Always (Flashbots) |
@@ -88,12 +87,12 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2025-07-22 | [Detecting Cross-Chain Arbitrages in the Wild](https://collective.flashbots.net/t/detecting-cross-chain-arbitrages-in-the-wild/5107) | Burak Öz (Flashbots) |
 | 2025-06-27 | [Geographic Decentralisation Research Directions](https://collective.flashbots.net/t/geographic-decentralisation-research-directions/5040) | Quintus Kilbourn (Flashbots) |
 | 2025-06-26 | [The LVR Gap for Random Block Times](https://collective.flashbots.net/t/the-lvr-gap-for-random-block-times-a-quick-and-useful-approximation/5038) | Christoph Schlegel (Flashbots) |
-| 2025-06-19 | [Fugitive Nodes](https://collective.flashbots.net/t/fugitive-nodes/4773) | Leo Arias (Flashbots) |
-| 2025-06-19 | [RISC-V Explorations](https://collective.flashbots.net/t/risc-v/4793) | Leo Arias (Flashbots) |
 | 2025-06-19 | [Counter Mapping](https://link.excalidraw.com/l/7Qr2ek3pfMQ/91UiAs0EApG) | Leo Arias (Flashbots) |
 | 2025-06-16 | [MEV and the Limits of Scaling](https://writings.flashbots.net/mev-and-the-limits-of-scaling) | Robert Miller (Flashbots) |
 | 2025-06-02 | [Scalable Oblivious Accesses to Blockchain Data](https://writings.flashbots.net/scalable-oblivious-accesses-to-blockchain-data) | Afonso Tinoco (Flashbots), Tianyao Gu, Elaine Shi, Andrew Miller (Flashbots) |
-| 2025-03-03 | [The Block Auction Arms Race](https://collective.flashbots.net/t/the-block-auction-infrastructure-race/4734) | Data Always (Flashbots) |
+| 2025-03-21 | [RISC-V Explorations](https://collective.flashbots.net/t/risc-v/4793) | Leo Arias (Flashbots) |
+| 2025-03-14 | [Fugitive Nodes](https://collective.flashbots.net/t/fugitive-nodes/4773) | Leo Arias (Flashbots) |
+| 2025-03-03 | [The Block Auction Infrastructure Race](https://collective.flashbots.net/t/the-block-auction-infrastructure-race/4734) | Data Always (Flashbots) |
 | 2025-02-17 | [Why The World Needs Flashbots (and Crypto): A Researcher's Take](https://collective.flashbots.net/t/why-the-world-needs-flashbots-and-crypto-a-researchers-take/4696) | Quintus Kilbourn (Flashbots) |
 | 2024-12-20 | [The Role of Relays in Reorgs](https://collective.flashbots.net/t/the-role-of-relays-in-reorgs/4247) | Data Always (Flashbots) |
 | 2024-12-18 | [Loose SEAL: Enabling Crash-Tolerant TDX Applications by Utilizing SGX Sealing Provider Sidecar](https://collective.flashbots.net/t/loose-seal-enabling-crash-tolerant-tdx-applications-by-utilizing-sgx-sealing-provider-sidecar/4243) | Moe Mahhouk (Flashbots) |
@@ -103,9 +102,10 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2024-10-11 | [TEE-enabled Social Games: An Experiment with Bobu’s Magic Show](https://collective.flashbots.net/t/tee-enabled-social-games-an-experiment-with-bobu-s-magic-show/3963) | Andrew Miller (Flashbots) |
 | 2024-10-04 | [State of Wallets 2024](https://writings.flashbots.net/state-of-wallets-2024) | _not listed_ |
 | 2024-09-25 | [Understanding Minimum Blob Base Fees](https://ethresear.ch/t/understanding-minimum-blob-base-fees/20489) | Data Always (Flashbots) |
-| 2024-09-13 | [Proposing Rights Allocation “SoK”](https://collective.flashbots.net/t/isolating-attesters-from-mev/3837) | Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots) |
+| 2024-09-13 | [Isolating Attesters From MEV](https://collective.flashbots.net/t/isolating-attesters-from-mev/3837) | Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots) |
 | 2024-09-02 | [Inelastic vs. Elastic Supply: Why PoS Could Be Less Centralizing Than Execution Tickets](https://collective.flashbots.net/t/inelastic-vs-elastic-supply-why-proof-of-stake-could-be-less-centralizing-than-execution-tickets/3816) | Christoph Schlegel (Flashbots) |
 | 2024-08-22 | [Building Secure Ethereum Blocks on Minimal Intel TDX Confidential VMs](https://collective.flashbots.net/t/building-secure-ethereum-blocks-on-minimal-intel-tdx-confidential-vms/3795) | Moe Mahhouk (Flashbots) |
+| 2024-07-19 | [Mitigating MEV with FHE - Blind Arbitrage on Ethereum](https://writings.flashbots.net/blind-arbitrage-fhe) | Jonathan Passerat-Palmbach (Flashbots) |
 | 2024-07-17 | [Decentralising Rollups](https://collective.flashbots.net/t/decentralising-rollups/3680) | Quintus Kilbourn (Flashbots) |
 | 2024-06-30 | [Pricing Execution Rights when Rewards are Mean Reverting](https://collective.flashbots.net/t/pricing-execution-rights-when-rewards-are-mean-reverting/3618) | Christoph Schlegel (Flashbots) |
 | 2024-06-22 | [Why wait for the slow train?](https://collective.flashbots.net/t/why-wait-for-the-slow-train/3576) | Andrew Miller (Flashbots) |

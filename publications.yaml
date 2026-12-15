@@ -21,13 +21,13 @@
 
 - category: Post
   title: Why searchers and builders like candle auctions (and why it matters for the builder market post-Glamsterdam)
-  date: 2026-11-02
+  date: 2026-10-28
   authors: Christoph Schlegel (Flashbots)
   url: https://ethresear.ch/t/why-searchers-and-builders-like-candle-auctions-and-why-it-matters-for-the-builder-market-post-glamsterdam/26211
 - category: Post
   title: Why Location Choice Matters
   date: 2026-08-09
-  authors: Burak Öz (Flashbots), Fei Wu, Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos
+  authors: Burak Öz (Flashbots), Fei Wu (Flashbots), Luis Correia (Flashbots), Sen Yang, Bruno Mazorra (Flashbots), Stefanos Leonardos
   url: https://writings.flashbots.net/why-location-choice-matters
 - category: Paper
   title: The Price of Decentralization in Block Building
@@ -43,11 +43,6 @@
   url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.24
   also: https://arxiv.org/abs/2606.00720
   venue: AFT 2026
-- category: Post
-  title: 'When Ahead-of-Time Allocation Fails: The Transition to Kairos'
-  date: 2026-03-31
-  authors: Burak Öz (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili
-  url: https://collective.flashbots.net/t/when-ahead-of-time-allocation-fails-the-transition-to-kairos/5640
 - category: Paper
   title: Just-in-Time Resale in an Ahead-of-Time Auction for Faster Execution
   date: 2026-03-20
@@ -73,12 +68,12 @@
   url: https://arxiv.org/abs/2601.00523
 - category: Post
   title: A Consensus Layer Client Diversity Snapshot
-  date: 2025-12-18
+  date: 2025-12-16
   authors: Data Always (Flashbots)
   url: https://collective.flashbots.net/t/a-consensus-layer-client-diversity-snapshot/5431
 - category: Post
   title: How the MEV Supply Chain Reacts to Circuit Breakers
-  date: 2025-12-16
+  date: 2025-12-19
   authors: Data Always (Flashbots)
   url: https://collective.flashbots.net/t/how-the-mev-supply-chain-reacts-to-circuit-breakers/5439
 - category: Post
@@ -186,7 +181,7 @@
   url: https://arxiv.org/abs/2504.13757
   venue: CCS 2026
 - category: Post
-  title: The Block Auction Arms Race
+  title: The Block Auction Infrastructure Race
   date: 2025-03-03
   authors: Data Always (Flashbots)
   url: https://collective.flashbots.net/t/the-block-auction-infrastructure-race/4734
@@ -229,7 +224,7 @@
   authors: Data Always (Flashbots)
   url: https://ethresear.ch/t/understanding-minimum-blob-base-fees/20489
 - category: Post
-  title: Proposing Rights Allocation “SoK”
+  title: Isolating Attesters From MEV
   date: 2024-09-13
   authors: Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots)
   url: https://collective.flashbots.net/t/isolating-attesters-from-mev/3837
@@ -366,7 +361,8 @@
   title: 'SoK: Encrypted Mempools Through the MEV Lens'
   date: 2026-08-09
   authors: Jonathan Passerat-Palmbach (Flashbots)
-  url: https://eprint.iacr.org/2026/1643
+  url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22
+  also: https://eprint.iacr.org/2026/1643
   venue: AFT 2026
 - category: Paper
   title: 'Scale, Round, Break: Simple Leakage Attacks on Secret Sharing Schemes'
@@ -383,7 +379,7 @@
 - category: Post
   title: A Take on Quick Slots
   date: 2026-09-03
-  authors: Burak Öz (Flashbots)
+  authors: Burak Öz (Flashbots), Sarah Allen (Flashbots), Leo Arias (Flashbots), Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Data Always (Flashbots), Hasu (Flashbots), Quintus Kilbourn (Flashbots)
   url: https://collective.flashbots.net/t/a-take-on-quick-slots/5979
 - category: Post
   title: The Economics of Shared Sequencing
@@ -507,6 +503,11 @@
   date: 2025-10-03
   authors: Quintus Kilbourn (Flashbots)
   url: https://collective.flashbots.net/t/tees-are-the-worst-theyll-ever-be/5303
+- category: Post
+  title: Mitigating MEV with FHE - Blind Arbitrage on Ethereum
+  date: 2024-07-19
+  authors: Jonathan Passerat-Palmbach (Flashbots)
+  url: https://writings.flashbots.net/blind-arbitrage-fhe
 - category: Post
   title: Do bid cancellations matter?
   date: 2026-11-24

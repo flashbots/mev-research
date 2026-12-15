@@ -56,7 +56,6 @@
   date: 2025-04-14
   authors: Jonathan Passerat-Palmbach (Flashbots)
   url: https://fc25.ifca.ai/preproceedings/238.pdf
-  also: https://writings.flashbots.net/blind-arbitrage-fhe
   venue: FC 2025
 - category: Paper
   title: 'Mind the Gap: Where TEE Attestations Fall Short and Why We Need Proof of Cloud'
@@ -71,12 +70,12 @@
 # Research > References subforum, and a mental map
 - category: Post
   title: Fugitive Nodes
-  date: 2025-06-19
+  date: 2025-03-14
   authors: Leo Arias (Flashbots)
   url: https://collective.flashbots.net/t/fugitive-nodes/4773
 - category: Post
   title: RISC-V Explorations
-  date: 2025-06-19
+  date: 2025-03-21
   authors: Leo Arias (Flashbots)
   url: https://collective.flashbots.net/t/risc-v/4793
 - category: Post

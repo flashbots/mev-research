@@ -1,0 +1,22 @@
+name: Validate publications
+
+# Catches a bad hand edit before it is merged: the same checks as the site build
+# (pages.yml), which otherwise only runs after the merge to main.
+on:
+  pull_request:
+    paths: ["publications*.yaml", "tools/**", "docs/**", "team.yaml", ".github/workflows/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python3 tools/build_publications.py "$RUNNER_TEMP/site"
+      - run: if [ -f tools/test_fetch_publications.py ]; then python3 tools/test_fetch_publications.py; fi
