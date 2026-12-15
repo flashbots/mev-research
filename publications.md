@@ -29,7 +29,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2026-02-25 | [Timing Games: Probabilistic Backrunning and Spam](https://arxiv.org/abs/2602.22032) · *EC 2026* | Bruno Mazorra (Flashbots), Christoph Schlegel (Flashbots), Akaki Mamageishvili |
 | 2026-02-19 | [Oblivious Ciphertext Compression via Linear Codes](https://eprint.iacr.org/2026/329) · *EUROCRYPT 2026* | Pascal Giorgi, Bruno Grenet, Mark Simkin (Flashbots) |
 | 2026-01-02 | [The CoinAlg Bind: Profitability-Fairness Tradeoffs in Collective Investment Algorithms](https://arxiv.org/abs/2601.00523) | Andrés Fábrega, James Austgen, Samuel Breckenridge, Jay Yu, Amy Zhao, Sarah Allen (Flashbots), Aditya Saraf, Ari Juels |
-| 2025-12-05 | [Time/Space Tradeoffs for Generic Attacks on Delay Functions](https://link.springer.com/chapter/10.1007/978-3-032-12290-2_15) · *TCC 2025* | Kasper Green Larsen, Mark Simkin (Flashbots) |
+| 2025-12-05 | [Time/Space Tradeoffs for Generic Attacks on Delay Functions](https://link.springer.com/chapter/10.1007/978-3-032-12290-2_15) · *TCC 2025* · [also](https://www.cs.au.dk/~larsen/papers/GenericAttackDelay.pdf) | Kasper Green Larsen, Mark Simkin (Flashbots) |
 | 2025-11-23 | [TimeBoost: Do Ahead-of-Time Auctions Work?](https://arxiv.org/abs/2511.18328) | Akaki Mamageishvili, Christoph Schlegel (Flashbots), Ko Sunghun, Jinsuk Park, Ali Taslimi |
 | 2025-10-24 | [Conditional Recall](https://arxiv.org/abs/2510.21904) | Christoph Schlegel (Flashbots), Xinyuan Sun (Flashbots) |
 | 2025-10-22 | [Cross-Chain Sealed-Bid Auctions Using Confidential Compute Blockchains](https://dl.acm.org/doi/10.1145/3733815.3764043) · *CCS DeFi 2025* · [also](https://arxiv.org/abs/2510.19491) | Jonas Gebele, Timm Mutzel, Burak Öz (Flashbots), Florian Matthes |
@@ -41,7 +41,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2025-07-30 | [Cycles Protocol: A Peer-to-Peer Electronic Clearing System](https://arxiv.org/abs/2507.22309) | Ethan Buchman, Paolo Dini, Shoaib Ahmed, Andrew Miller (Flashbots), Tomaž Fleischman |
 | 2025-07-29 | [Silent Threshold Encryption with One-Shot Adaptive Security](https://ia.cr/2025/1384) | Mathias Hall-Andersen, Mark Simkin (Flashbots), Benedikt Wagner |
 | 2025-07-02 | [Arbitrage with Bounded Liquidity](https://arxiv.org/abs/2507.02027) | Christoph Schlegel (Flashbots), Quintus Kilbourn (Flashbots) |
-| 2025-07-02 | [Maximal Extractable Value in Batch Auctions](https://dl.acm.org/doi/10.1145/3736252.3742581) · *EC 2025* | Mengqian Zhang, Yuhao Li, Xinyuan Sun (Flashbots), Elynn Chen, Xi Chen |
+| 2025-07-02 | [Maximal Extractable Value in Batch Auctions](https://dl.acm.org/doi/10.1145/3736252.3742581) · *EC 2025* · [also](https://par.nsf.gov/servlets/purl/10628803) | Mengqian Zhang, Yuhao Li, Xinyuan Sun (Flashbots), Elynn Chen, Xi Chen |
 | 2025-06-17 | [Narrowing the Gap between TEEs Threat Model and Deployment Strategies](https://arxiv.org/abs/2506.14964) · *SysTEX 2025* | Filip Rezabek (Flashbots), Jonathan Passerat-Palmbach (Flashbots), Moe Mahhouk (Flashbots), Frieder Erdmann (Flashbots), Andrew Miller (Flashbots) |
 | 2025-04-18 | [Robust Distributed Arrays: Provably Secure Networking for Data Availability Sampling](https://arxiv.org/abs/2504.13757) · *CCS 2026* | Dankrad Feist, Gottfried Herold, Mark Simkin (Flashbots), Benedikt Wagner |
 | 2025-04-14 | [Leveraging Homomorphic Encryption for Maximally Extractable Value (MEV) Mitigation: Enabling Blind Arbitrage on Decentralised Exchanges](https://fc25.ifca.ai/preproceedings/238.pdf) · *FC 2025* | Jonathan Passerat-Palmbach (Flashbots) |
