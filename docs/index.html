@@ -8,7 +8,7 @@
 <!-- flashbots.net's own favicons -->
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-<!-- link previews -->
+<!-- link previews; crawlers don't run JS, so a ?q= link shows this same card -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flashbots Research">
 <meta property="og:title" content="Flashbots Research — Publications">
@@ -90,11 +90,35 @@ a:hover{text-decoration-color:currentColor}
 .legend + .legend{margin-top:4px}
 .legend a{color:var(--muted)}
 
+/* ---------- search, sticky under the top bar ---------- */
+.controls{
+  position:sticky;top:0;z-index:10;background:var(--bg);
+  border-bottom:1px solid var(--rule-soft);padding:16px 0 12px;margin-top:32px
+}
+.searchrow{display:flex;gap:16px;align-items:baseline}
+.field{position:relative;flex:1 1 240px;min-width:0;display:flex}
+#search{
+  flex:1;min-width:0;background:transparent;color:var(--ink);
+  border:0;border-bottom:1px solid var(--rule);border-radius:0;
+  padding:6px 28px 6px 0;font:inherit;font-size:16px
+}
+#search::placeholder{color:var(--dim);font-style:italic}
+#search:focus{outline:none;border-bottom-color:var(--ink)}
+#search::-webkit-search-cancel-button{-webkit-appearance:none}  /* replaced by #clear */
+#clear{
+  position:absolute;right:0;bottom:4px;width:24px;height:24px;
+  background:none;border:0;border-radius:4px;color:var(--dim);
+  font:inherit;font-size:20px;line-height:1;cursor:pointer
+}
+#clear:hover{color:var(--ink);background:var(--bg-hover)}
+#clear[hidden]{display:none}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+
 /* ---------- list: the year in a left column, entries to its right ---------- */
-#list{padding-top:40px}
+#list{padding-top:16px}
 .year{display:grid;grid-template-columns:128px 1fr;gap:0 24px;margin-top:24px}
 .y{
-  position:sticky;top:16px;align-self:start;
+  position:sticky;top:calc(var(--controls-h,0px) + 16px);align-self:start;
   margin:0;padding-top:26px;
   font-weight:400;font-size:30px;line-height:1;letter-spacing:-.01em
 }
@@ -115,13 +139,17 @@ a:hover{text-decoration-color:currentColor}
 .title a:hover{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px}
 /* line 3: the authors; Flashbots authors in the accent, with flashbots.net's bolt after the name */
 .authors{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
+/* author names filter the list to that author */
+.author{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.author:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 .fb{color:var(--accent)}
+.author.fb:hover{color:var(--accent);text-decoration-color:currentColor}
 .fb::after{
   content:"";display:inline-block;width:.6em;height:.7em;margin-left:2px;vertical-align:.3em;
   background:currentColor;-webkit-mask:url(bolt.svg) center/contain no-repeat;mask:url(bolt.svg) center/contain no-repeat
 }
 
-.error{
+.empty,.error{
   font-size:15px;color:var(--muted);background:var(--bg-hover);
   border-radius:4px;padding:16px 20px;margin:32px 0;line-height:1.6
 }
@@ -132,7 +160,7 @@ footer p{font-size:14px;color:var(--dim);margin:0}
 @media (max-width:720px){
   .wrap{padding:0 18px}
   .masthead{padding:40px 0 0}
-  #list{padding-top:16px}
+  .controls{margin-top:20px}
   .year{grid-template-columns:1fr;margin-top:16px}
   .y{position:static;padding:24px 0 12px;font-size:26px}
   .row{padding:22px 0 24px}
@@ -158,6 +186,18 @@ footer p{font-size:14px;color:var(--dim);margin:0}
   </div>
 </section>
 
+<div class="controls">
+  <div class="wrap">
+    <div class="searchrow">
+      <div class="field">
+        <input id="search" type="search" placeholder="Search titles, authors, venues…" autocomplete="off" aria-label="Search publications">
+        <button id="clear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button>
+      </div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
 <main class="wrap" id="list"></main>
 
 <footer>
@@ -168,6 +208,12 @@ footer p{font-size:14px;color:var(--dim);margin:0}
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const listEl = document.getElementById("list");
 const themeEl = document.getElementById("theme");
+const searchEl = document.getElementById("search");
+const clearEl = document.getElementById("clear");
+const countEl = document.getElementById("count");
+const controlsEl = document.querySelector(".controls");
+
+let PUBS = [];
 
 const reviewed = p => p.venue && p.venue !== "preprint";
 
@@ -195,7 +241,8 @@ function renderAuthors(raw){
   if(!raw) return '<span style="color:var(--dim)">Authors not listed</span>';
   return raw.split(/,\s*/).map(name => {
     const clean = esc(name.replace(/\s*\(Flashbots\)/,"").trim());
-    return name.includes("(Flashbots)") ? `<span class="fb">${clean}</span>` : clean;
+    const fb = name.includes("(Flashbots)") ? " fb" : "";
+    return `<button type="button" class="author${fb}" title="Show work by ${clean}">${clean}</button>`;
   }).join(", ");
 }
 
@@ -208,7 +255,28 @@ function renderMeta(p){
   return parts.join("");
 }
 
-function render(pubs){
+function matches(p, q){
+  if(!q) return true;
+  return [p.title, p.authors, p.venue, source(p.url), p.also && source(p.also)]
+    .join(" ").toLowerCase().includes(q);
+}
+
+// The search lives in the URL (?q=…), so a filtered view can be shared.
+function writeURL(){
+  const q = searchEl.value.trim();
+  history.replaceState(null, "", q ? `?${new URLSearchParams({q})}` : location.pathname);
+}
+
+function render(){
+  writeURL();
+  clearEl.hidden = !searchEl.value;
+  const q = searchEl.value.trim().toLowerCase();
+  const pubs = PUBS.filter(p => matches(p, q));
+  countEl.textContent = `${pubs.length} of ${PUBS.length}`;
+  if(!pubs.length){
+    listEl.innerHTML = `<p class="empty">Nothing matches that search. Try an author's surname.</p>`;
+    return;
+  }
   const byYear = new Map();
   for(const p of pubs){
     const y = p.date.slice(0,4);
@@ -243,14 +311,29 @@ themeEl.onclick = () => {
 };
 syncTheme();
 
+// the year labels stick just below the search bar
+const syncControlsH = () => document.documentElement.style.setProperty("--controls-h", controlsEl.offsetHeight + "px");
+syncControlsH();
+addEventListener("resize", syncControlsH);
+
 fetch("publications.json")
   .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
-    const pubs = data.sort((a,b) => b.date.localeCompare(a.date));
-    render(pubs);
-    const latest = pubs[0].date.slice(0,4), oldest = pubs[pubs.length-1].date.slice(0,4);
+    PUBS = data.sort((a,b) => b.date.localeCompare(a.date));
+    searchEl.value = new URLSearchParams(location.search).get("q") || "";
+    render();
+    const latest = PUBS[0].date.slice(0,4), oldest = PUBS[PUBS.length-1].date.slice(0,4);
     document.getElementById("footnote").innerHTML =
-      `${pubs.length} publications, ${oldest}–${latest}. Source: <a href="https://github.com/flashbots/mev-research/blob/main/publications.yaml">publications.yaml</a> in flashbots/mev-research.`;
+      `${PUBS.length} publications, ${oldest}–${latest}. Source: <a href="https://github.com/flashbots/mev-research/blob/main/publications.yaml">publications.yaml</a> in flashbots/mev-research.`;
+    searchEl.addEventListener("input", render);
+    clearEl.onclick = () => { searchEl.value = ""; render(); searchEl.focus(); };
+    listEl.addEventListener("click", e => {
+      const a = e.target.closest(".author");
+      if(!a) return;
+      searchEl.value = a.textContent;
+      render();
+      window.scrollTo({top: listEl.offsetTop - controlsEl.offsetHeight});
+    });
   })
   .catch(err => {
     listEl.innerHTML = `<p class="error">
