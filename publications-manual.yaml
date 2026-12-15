@@ -44,12 +44,14 @@
   date: 2025-12-05
   authors: Kasper Green Larsen, Mark Simkin (Flashbots)
   url: https://link.springer.com/chapter/10.1007/978-3-032-12290-2_15
+  also: https://www.cs.au.dk/~larsen/papers/GenericAttackDelay.pdf
   venue: TCC 2025
 - category: Academic Papers
   title: Maximal Extractable Value in Batch Auctions
   date: 2025-07-02
   authors: Mengqian Zhang, Yuhao Li, Xinyuan Sun (Flashbots), Elynn Chen, Xi Chen
   url: https://dl.acm.org/doi/10.1145/3736252.3742581
+  also: https://par.nsf.gov/servlets/purl/10628803
   venue: EC 2025
 - category: Academic Papers
   title: 'Leveraging Homomorphic Encryption for Maximally Extractable Value (MEV) Mitigation: Enabling Blind Arbitrage on Decentralised Exchanges'
