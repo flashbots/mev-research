@@ -64,7 +64,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 
 ## Posts
 
-52 entries.
+53 entries.
 
 | Date | Title | Authors |
 | --- | --- | --- |
@@ -83,6 +83,7 @@ Authors tagged *(Flashbots)* are Flashbots-affiliated.
 | 2025-11-07 | [The Geography of Block Building](https://collective.flashbots.net/t/the-geography-of-block-building/5367) | Data Always (Flashbots) |
 | 2025-10-03 | [TEEs Are The Worst They'll Ever Be](https://collective.flashbots.net/t/tees-are-the-worst-theyll-ever-be/5303) | Quintus Kilbourn (Flashbots) |
 | 2025-08-04 | [The Free Option Problem in ePBS, Part II](https://collective.flashbots.net/t/the-free-option-problem-in-epbs-part-ii/5145) | Christoph Schlegel (Flashbots), Fei Wu (Flashbots), Burak Öz (Flashbots), Bruno Mazorra (Flashbots) |
+| 2025-07-23 | [The Free Option Problem in ePBS](https://collective.flashbots.net/t/the-free-option-problem-in-epbs/5115) | Christoph Schlegel (Flashbots), Bruno Mazorra (Flashbots) |
 | 2025-07-23 | [An MEV Perspective on Glamsterdam](https://collective.flashbots.net/t/an-mev-perspective-on-glamsterdam/5116) | Data Always (Flashbots), Hasu (Flashbots) |
 | 2025-07-22 | [Detecting Cross-Chain Arbitrages in the Wild](https://collective.flashbots.net/t/detecting-cross-chain-arbitrages-in-the-wild/5107) | Burak Öz (Flashbots) |
 | 2025-06-27 | [Geographic Decentralisation Research Directions](https://collective.flashbots.net/t/geographic-decentralisation-research-directions/5040) | Quintus Kilbourn (Flashbots) |

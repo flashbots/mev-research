@@ -2,9 +2,8 @@
 #
 # Use this file for anything the monthly fetcher (tools/fetch_publications.py)
 # cannot find: venues other than arXiv / ePrint / the two Discourse forums /
-# writings.flashbots.net, or when a source is down. The fetcher skips anything
-# listed here; the only change it makes here is adding a free arXiv/ePrint copy
-# as `also:` to a paper listed by its publisher's page.
+# writings.flashbots.net, or when a source is down. The fetcher never writes
+# here, and skips anything already listed here.
 #
 # Same structure as publications.yaml. A URL may appear in only one of the
 # two files (the build fails otherwise). Quote any value containing ": ".
