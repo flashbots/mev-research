@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - run: python3 tools/test_fetch_publications.py  # offline; fails before anything is written
       - run: python3 tools/fetch_publications.py ${{ inputs.since }} > "$RUNNER_TEMP/pr-body.md"
       - run: cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
       # validate the result the same way the site build does

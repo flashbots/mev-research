@@ -20,6 +20,7 @@ and opens a PR; to run it by hand:
 ```sh
 python3 tools/fetch_publications.py [YYYY-MM-DD]   # appends candidates since that date (default: 45 days ago) to publications.yaml
 python3 tools/fetch_publications.py --check        # recall gate: must rediscover every entry of publications.yaml
+python3 tools/test_fetch_publications.py            # offline test: the same paper is never proposed twice
 ```
 
 Who is searched comes from `team.yaml`; rejected URLs go in `publications-ignored.yaml`.
