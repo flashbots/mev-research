@@ -522,10 +522,13 @@ def main():
         for r, u in separate:
             print(f"- [{r['title']}]({r['url']}) and {u}")
     if none:
-        print("\nNo free copy found for these papers, listed by their publisher's page only "
-              "(ask the authors for an arXiv or ePrint version):\n")
+        print("\nNo arXiv or ePrint copy found for these papers, listed by their publisher's page only. "
+              "Search the web for a free copy (an author's page, a university or funder repository) "
+              "and add it as `also:`; otherwise ask the authors:\n")
         for r in none:
-            print(f"- [{r['title']}]({r['url']}) · cc {mentions(r['authors']) or '_no team handle_'}")
+            q = urllib.parse.quote(f'"{r["title"]}"')
+            print(f"- [{r['title']}]({r['url']}) · [search](https://duckduckgo.com/?q={q}+pdf) · "
+                  f"[Scholar versions](https://scholar.google.com/scholar?q={q}) · cc {mentions(r['authors']) or '_no team handle_'}")
     for err in errors:
         print(f"\n> ⚠️ source failed: `{err}`")
 
