@@ -14,13 +14,22 @@ never edit it. CI (.github/workflows/pages.yml) runs this on every push to
 main, deploys the site, and commits publications.md if it changed.
 Requires PyYAML.
 """
-import csv, json, datetime, pathlib, sys
+import csv, json, datetime, pathlib, sys, urllib.parse
 import yaml
 
 FIELDS = ["category", "title", "date", "authors", "url", "venue", "also"]
 OPTIONAL = {"venue", "also"}  # venue: "AFT 2026", ..., or "preprint"; also: another version of the work
 CATEGORIES = ["Academic Papers", "Flashbots Writings", "Flashbots Collective Forum Posts",
               "ethresear.ch Post", "Excalidraw"]  # publications.md section order
+
+def valid_url(u):
+    """An absolute http(s) URL the site can parse: a bad one would blank the whole page."""
+    p = urllib.parse.urlsplit(u) if isinstance(u, str) else None
+    return bool(p and p.scheme in ("http", "https") and p.netloc and not any(c.isspace() for c in u))
+
+
+assert valid_url("https://arxiv.org/abs/2306.17025") and valid_url("http://ia.cr/2024/246")
+assert not any(map(valid_url, ["http//broken", "https://exa mple.com", "httpx:alert(1)", "javascript:alert(1)", "", None]))
 
 root = pathlib.Path(__file__).resolve().parent.parent
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "docs"
@@ -38,8 +47,11 @@ for r in records:
     r["date"] = datetime.date.fromisoformat(str(r["date"])).isoformat()
     r["authors"] = r["authors"] or ""
     assert r["category"] in CATEGORIES, f"unknown category: {r}"
+    assert all(isinstance(r[k], str) and "\n" not in r[k] for k in ("title", "authors", "venue")) and r["title"].strip(), \
+        f"title, authors and venue must be one-line text, title non-empty: {r}"
+    assert valid_url(r["url"]), f"bad url: {r}"
     for u in filter(None, (r["url"], r["also"])):
-        assert u.startswith("http"), r
+        assert valid_url(u), f"bad url: {u}"
         assert u not in seen, f"duplicate url: {u}"
         seen.add(u)
 
