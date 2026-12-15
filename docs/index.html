@@ -211,13 +211,13 @@ footer p{font-size:14px;color:var(--dim);margin:0}
         <input id="search" type="search" placeholder="Search titles, authors, venues…" autocomplete="off" aria-label="Search publications">
         <button id="clear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button>
       </div>
-      <span class="count" id="count"></span>
+      <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="kinds"><span id="kinds" role="group" aria-label="Filter by kind"></span><span class="key">Flashbots author</span></div>
   </div>
 </div>
 
-<main class="wrap" id="list" aria-live="polite"></main>
+<main class="wrap" id="list"></main>
 
 <footer>
   <div class="wrap"><p id="footnote"></p></div>
