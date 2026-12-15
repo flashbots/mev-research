@@ -362,8 +362,9 @@ def coauthors(host, cooked):
 
 def showcase(post, works, first):
     """Forum posts presenting a listed paper or writing duplicate it: returns (drop, note).
-    `first` is the HTML of the post, to check what it links to."""
-    if any(same_work(post["title"], w["title"]) for w in works):
+    `first` is the HTML of the post, to check what it links to. A post from before the work
+    (e.g. a first write-up of results the paper later published) is not a showcase of it."""
+    if any(same_work(post["title"], w["title"]) and str(w["date"]) <= str(post["date"]) for w in works):
         return True, None
     linked = {key(html.unescape(h)) for h in re.findall(r'href="([^"]+)"', first)}
     hits = [w["title"] for w in works if key(w["url"]) in linked]
@@ -485,7 +486,8 @@ def main():
         f.write_text(text, encoding="utf-8")
     for e in new:  # the other direction: a new paper or writing that a listed forum post was showcasing
         if showcased(e):
-            posts = [r["url"] for r in existing if not showcased(r) and same_work(r["title"], e["title"])]
+            posts = [r["url"] for r in existing
+                     if not showcased(r) and same_work(r["title"], e["title"]) and str(r["date"]) >= str(e["date"])]
             if posts:
                 e["note"] = f"listed forum post(s) {', '.join(posts)} showcase this: remove them"
 

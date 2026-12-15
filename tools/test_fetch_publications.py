@@ -58,6 +58,15 @@ def unreadable(url):
 fp.first_post = unreadable
 assert run(forum=[post]) == [post["url"]] and "couldn't read the post" in run.new[0]["note"]
 
+# A forum post with the title of a listed paper is its showcase only if it came after the paper.
+fp.first_post = lambda url: ("collective.flashbots.net", "<p>Results.</p>")
+paper_ = paper("The Free Option Problem of ePBS", "Christoph Schlegel (Flashbots)", "https://arxiv.org/abs/2509.24849")
+paper_["date"] = "2025-09-29"
+part1 = fp.entry(fp.POST, "The Free Option Problem in ePBS", "2025-07-23", "Christoph Schlegel (Flashbots)",
+                 "https://collective.flashbots.net/t/the-free-option-problem-in-epbs/5115")
+assert run(forum=[part1], listed=[paper_]) == [part1["url"]]           # before the paper: kept
+assert run(forum=[{**part1, "date": "2025-10-01"}], listed=[paper_]) == []  # after it: a showcase, dropped
+
 # ePrint affiliations: only each author's own block counts, not "Flashbots" in the abstract.
 page = ('<div class="author"><span class="authorName">A One</span><span class="affiliation">, ZKSecurity</span></div>'
         '<div class="author"><span class="authorName">B Two</span><span class="affiliation">, Flashbots</span></div>'
@@ -66,4 +75,4 @@ page = ('<div class="author"><span class="authorName">A One</span><span class="a
 fp.get = lambda url, tries=5: page.encode()
 assert fp.affiliations("https://eprint.iacr.org/2026/1", ["A One", "B Two", "C Three"])[0] == \
     {"A One": False, "B Two": True, "C Three": False}
-print("ok: fetcher dedup, forum co-authors, ePrint affiliations, failed lookups")
+print("ok: fetcher dedup, forum co-authors, showcases, ePrint affiliations, failed lookups")
