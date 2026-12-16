@@ -5,156 +5,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashbots Research — Publications</title>
 <meta name="description" content="Papers, writings, and research posts from the Flashbots research team.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<!-- flashbots.net's own favicons -->
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<!-- link previews; crawlers don't run JS, so a ?q= link shows this same card -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flashbots Research">
+<meta property="og:title" content="Flashbots Research — Publications">
+<meta property="og:description" content="Papers, writings, and research posts from the Flashbots research team.">
+<meta property="og:url" content="https://research.flashbots.net/">
+<meta property="og:image" content="https://research.flashbots.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flashbots Research: papers and posts">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// apply a saved theme before first paint; default follows the OS
+try { const t = localStorage.getItem("theme"); if(t) document.documentElement.dataset.theme = t; } catch(e) {}
+</script>
 <style>
+/* CMU Serif (SIL OFL), the same files flashbots.net serves */
+@font-face{font-family:"CMU Serif";src:url(fonts/cmunrm.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"CMU Serif";src:url(fonts/cmunsl.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"CMU Serif";src:url(fonts/cmunbx.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+
 :root{
-  --bg:#0D1013;
-  --panel:#14181D;
-  --rule:#222A32;
-  --rule-soft:#1A2027;
-  --ink:#E8ECF1;
-  --muted:#7E8B99;
-  --dim:#5A6673;
-  --accent:#FFB020;
-  --accent-soft:rgba(255,176,32,.14);
-  --focus:#7CC6FF;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-  --serif:"Newsreader",Georgia,serif;
+  color-scheme:light;
+  --bg:#fff;
+  --bg-hover:#f7f6f3;
+  --ink:#37352f;
+  --muted:rgba(55,53,47,.68);
+  --dim:rgba(55,53,47,.48);
+  --rule:rgba(55,53,47,.16);
+  --rule-soft:rgba(55,53,47,.10);
+  --focus:#2eaadc;
+  --accent:#4f46c8;   /* Flashbots authors; dark uses writings.flashbots.net's accent */
+  --serif:"CMU Serif",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#18191a;--bg-hover:#242526;--ink:#f5f6f7;  /* writings.flashbots.net dark palette */
+    --muted:#bec3c9;--dim:#8d949e;
+    --rule:#444950;--rule-soft:#2c2e30;
+    --accent:#808aff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#18191a;--bg-hover:#242526;--ink:#f5f6f7;  /* writings.flashbots.net dark palette */
+  --muted:#bec3c9;--dim:#8d949e;
+  --rule:#444950;--rule-soft:#2c2e30;
+  --accent:#808aff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--sans);font-size:15px;line-height:1.5;
+  font-family:var(--serif);font-size:17px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
-a{color:inherit}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:0 32px}
+
+/* ---------- top bar, as on flashbots.net ---------- */
+.topbar{border-bottom:1px solid var(--rule-soft)}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:56px;font-size:15px}
+.brand{font-size:16px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand svg{fill:currentColor}  /* the bolt, as in the writings.flashbots.net navbar */
+#theme{
+  background:none;border:1px solid var(--rule);border-radius:4px;color:var(--muted);
+  font:inherit;font-size:13px;padding:2px 8px;cursor:pointer
+}
+#theme:hover{color:var(--ink);border-color:var(--muted)}
 
 /* ---------- masthead ---------- */
-.masthead{border-bottom:1px solid var(--rule);padding:56px 0 28px}
-.eyebrow{
-  font-family:var(--mono);font-size:11px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--accent);margin:0 0 18px
-}
-.masthead h1{
-  font-family:var(--serif);font-weight:400;font-size:clamp(38px,7vw,64px);
-  line-height:1.02;letter-spacing:-.02em;margin:0 0 16px
-}
-.masthead h1 em{font-style:italic;color:var(--muted)}
-.datalinks{font-family:var(--mono);font-size:12px;color:var(--dim);margin:24px 0 0}
-.datalinks a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
-.datalinks a:hover{color:var(--accent);border-color:var(--accent)}
-.datalinks span{margin:0 10px;color:var(--rule)}
+.masthead{padding:72px 0 0}
+.masthead h1{font-weight:700;font-size:clamp(34px,6vw,46px);line-height:1.1;margin:0 0 20px}
+.lede{color:var(--muted);margin:0;max-width:620px;font-size:18px;line-height:1.6}
+.legend{font-size:15px;color:var(--muted);margin:20px 0 0}
+.legend + .legend{margin-top:4px}
+.legend a{color:var(--ink)}
 
-/* ---------- controls ---------- */
+/* ---------- search, sticky under the top bar ---------- */
 .controls{
-  position:sticky;top:0;z-index:10;background:rgba(13,16,19,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
-  padding:14px 0 12px;margin-bottom:8px
+  position:sticky;top:0;z-index:10;background:var(--bg);
+  border-bottom:1px solid var(--rule-soft);padding:16px 0 12px;margin-top:32px
 }
-.searchrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.searchrow{display:flex;gap:16px;align-items:baseline}
+.field{position:relative;flex:1 1 240px;min-width:0;display:flex}
 #search{
-  flex:1 1 240px;min-width:0;background:var(--panel);color:var(--ink);
-  border:1px solid var(--rule);border-radius:2px;
-  padding:9px 12px;font-family:var(--mono);font-size:13px
+  flex:1;min-width:0;background:transparent;color:var(--ink);
+  border:0;border-bottom:1px solid var(--rule);border-radius:0;
+  padding:6px 28px 6px 0;font:inherit;font-size:16px
 }
-#search::placeholder{color:var(--dim)}
-#search:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
-.count{font-family:var(--mono);font-size:12px;color:var(--dim);white-space:nowrap}
-.count b{color:var(--accent);font-weight:500}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{
-  font-family:var(--mono);font-size:11px;letter-spacing:.04em;
-  background:transparent;color:var(--muted);border:1px solid var(--rule);
-  border-radius:2px;padding:5px 9px;cursor:pointer
+#search::placeholder{color:var(--dim);font-style:italic}
+#search:focus{outline:none;border-bottom-color:var(--ink)}
+#search::-webkit-search-cancel-button{-webkit-appearance:none}  /* replaced by #clear */
+#clear{
+  position:absolute;right:0;bottom:4px;width:24px;height:24px;
+  background:none;border:0;border-radius:4px;color:var(--dim);
+  font:inherit;font-size:20px;line-height:1;cursor:pointer
 }
-.chip:hover{color:var(--ink);border-color:var(--dim)}
-.chip:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.chip[aria-pressed="true"]{
-  color:var(--accent);border-color:var(--accent);background:var(--accent-soft)
-}
-.chip i{font-style:normal;color:var(--dim);margin-left:6px}
-.chip[aria-pressed="true"] i{color:var(--accent)}
+#clear:hover{color:var(--ink);background:var(--bg-hover)}
+#clear[hidden]{display:none}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
 
-/* ---------- list ---------- */
-.yearmark{
-  display:flex;align-items:baseline;gap:14px;
-  padding:30px 0 8px;font-family:var(--mono)
+/* ---------- list: the year in a left column, entries to its right ---------- */
+#list{padding-top:16px}
+.year{display:grid;grid-template-columns:128px 1fr;gap:0 24px;margin-top:24px}
+.y{
+  position:sticky;top:calc(var(--controls-h,0px) + 16px);align-self:start;
+  margin:0;padding-top:26px;
+  font-weight:400;font-size:30px;line-height:1;letter-spacing:-.01em
 }
-.yearmark span{font-size:12px;color:var(--accent);letter-spacing:.1em}
-.yearmark hr{flex:1;border:0;border-top:1px solid var(--rule-soft);margin:0}
+.rows{list-style:none;margin:0;padding:0}
+.row{padding:28px 0 30px;border-top:1px solid var(--rule-soft)}
 
-.entry{
-  position:relative;
-  display:grid;grid-template-columns:96px 1fr;gap:0 20px;
-  padding:16px 0;border-bottom:1px solid var(--rule-soft);
+/* line 1: where it appeared, when, and where to read it */
+.meta{
+  display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.4;color:var(--dim)
 }
-.entry:hover{background:linear-gradient(90deg,rgba(255,176,32,.05),transparent 70%)}
-.entry:focus-within{outline:2px solid var(--focus);outline-offset:2px}
-/* the title link covers the whole card; the "also" link sits above it */
-.body h2 a{text-decoration:none;outline:none}
-.body h2 a::after{content:"";position:absolute;inset:0}
-.meta a{position:relative;z-index:1;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
-.meta a:hover{color:var(--accent);border-color:var(--accent)}
-.stamp{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding-top:5px;white-space:nowrap}
-.entry:hover .stamp{color:var(--accent)}
-.body h2{
-  font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.28;
-  letter-spacing:-.005em;margin:0 0 5px
+.meta .venue{color:var(--ink);font-weight:700}
+.meta a{color:var(--muted);text-decoration:none}
+.meta a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule)}
+/* line 2: the title */
+.title{font-weight:400;font-size:22px;line-height:1.3;margin:0 0 10px;letter-spacing:-.005em}
+.title a{text-decoration:none}
+.title a:hover{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+/* line 3: the authors; Flashbots authors in the accent, with flashbots.net's bolt after the name */
+.authors{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
+/* author names filter the list to that author */
+.author{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.author:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.fb{color:var(--accent)}
+.author.fb:hover{color:var(--accent);text-decoration-color:currentColor}
+.fb::after{
+  content:"";display:inline-block;width:.6em;height:.7em;margin-left:2px;vertical-align:.3em;
+  background:currentColor;-webkit-mask:url(bolt.svg) center/contain no-repeat;mask:url(bolt.svg) center/contain no-repeat
 }
-.entry:hover .body h2{color:var(--accent)}
-.authors{font-size:13px;color:var(--muted);margin:0 0 7px;line-height:1.45}
-.fb{color:var(--ink);border-bottom:1px solid var(--accent)}
-.meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-.meta em{font-style:normal;color:var(--rule)}
-.meta .venue{color:var(--accent)}
 
 .empty,.error{
-  font-family:var(--mono);font-size:13px;color:var(--muted);
-  border:1px solid var(--rule);border-left:2px solid var(--accent);
-  padding:18px 20px;margin:36px 0;line-height:1.7
+  font-size:15px;color:var(--muted);background:var(--bg-hover);
+  border-radius:4px;padding:16px 20px;margin:32px 0;line-height:1.6
 }
-.error code{color:var(--accent)}
 
-footer{border-top:1px solid var(--rule);margin-top:56px;padding:24px 0 64px}
-footer p{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:0}
+footer{border-top:1px solid var(--rule-soft);margin-top:56px;padding:24px 0 64px}
+footer p{font-size:14px;color:var(--dim);margin:0}
 
-@media (max-width:620px){
+@media (max-width:720px){
   .wrap{padding:0 18px}
-  .masthead{padding:36px 0 22px}
-  .entry{grid-template-columns:1fr;gap:0}
-  .stamp{padding:0 0 6px}
-  .body h2{font-size:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+  .masthead{padding:40px 0 0}
+  .controls{margin-top:20px}
+  .year{grid-template-columns:1fr;margin-top:16px}
+  .y{position:static;padding:24px 0 12px;font-size:26px}
+  .row{padding:22px 0 24px}
+  .title{font-size:20px}
 }
 </style>
 </head>
 <body>
 
-<header class="masthead">
+<header class="topbar">
   <div class="wrap">
-    <p class="eyebrow">Flashbots Research</p>
-    <h1>Publications <em>&amp; research writing</em></h1>
-    <p class="datalinks">
-      Raw data:
-      <a href="publications.json">publications.json</a><span>/</span><a href="publications.csv">publications.csv</a>
-    </p>
+    <a class="brand" href="https://www.flashbots.net/"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.07289 0L7.91879 0.483459L6.631 4.76674H11.5178L4.19989 12.679L3.35398 12.1956L4.72089 7.64736H0L7.07289 0ZM5.20514 6.03608L6.33835 2.26697L2.28701 6.64736H5.02136L5.20514 6.03608ZM4.93407 10.4124L9.23077 5.76674H6.33078L6.16271 6.3243L4.93407 10.4124Z"/></svg>Flashbots</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">dark</button>
   </div>
 </header>
+
+<section class="masthead">
+  <div class="wrap">
+    <h1>Flashbots Research</h1>
+    <p class="lede">Papers and posts by the Flashbots research team, exploring MEV market dynamics and blockchain design challenges at the intersection of economics, security, and cryptography.</p>
+    <p class="legend">Open problems: <a href="https://collective.flashbots.net/tag/open-problem" target="_blank" rel="noopener">on the Flashbots Collective ↗</a></p>
+    <p class="legend"><span class="fb">Highlighted</span>: Flashbots affiliation at the time of writing.</p>
+  </div>
+</section>
 
 <div class="controls">
   <div class="wrap">
     <div class="searchrow">
-      <input id="search" type="search" placeholder="Search titles, authors and venues…" autocomplete="off" aria-label="Search publications">
+      <div class="field">
+        <input id="search" type="search" placeholder="Search titles, authors, venues…" autocomplete="off" aria-label="Search publications">
+        <button id="clear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button>
+      </div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
   </div>
 </div>
 
@@ -167,105 +207,139 @@ footer p{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:0}
 <script>
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const listEl = document.getElementById("list");
-const countEl = document.getElementById("count");
-const chipsEl = document.getElementById("chips");
+const themeEl = document.getElementById("theme");
 const searchEl = document.getElementById("search");
+const clearEl = document.getElementById("clear");
+const countEl = document.getElementById("count");
+const controlsEl = document.querySelector(".controls");
 
 let PUBS = [];
-let active = null;   // active category filter, null = all
-const reviewed = p => p.venue && p.venue !== "preprint";   // venue badge
+
+const reviewed = p => p.venue && p.venue !== "preprint";
+
+// Link labels by host; anything else shows its hostname.
+const SOURCES = {
+  "arxiv.org":"arXiv", "eprint.iacr.org":"IACR ePrint", "ia.cr":"IACR ePrint",
+  "drops.dagstuhl.de":"LIPIcs", "dl.acm.org":"ACM", "link.springer.com":"Springer",
+  "onlinelibrary.wiley.com":"Wiley", "fc25.ifca.ai":"FC",
+  "writings.flashbots.net":"Flashbots Writings", "collective.flashbots.net":"Flashbots Forum",
+  "ethresear.ch":"ethresear.ch", "x.com":"X", "link.excalidraw.com":"Excalidraw",
+  "systex-workshop.github.io":"SysTEX",
+};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-const host = url => new URL(url).hostname.replace(/^www\./,"");
+const host = url => { try { return new URL(url).hostname.replace(/^www\./,""); } catch { return url; } };  // one bad url must not blank the list
+const source = url => SOURCES[host(url)] || host(url);
 
 function stamp(iso){
-  const [y,m,d] = iso.split("-");
-  return `${MONTHS[+m-1]} ${+d} ${y}`;
+  const [, m, d] = iso.split("-");
+  return `${MONTHS[+m-1]} ${+d}`;
 }
 
 // Flashbots authors are the ones tagged "(Flashbots)".
 function renderAuthors(raw){
   if(!raw) return '<span style="color:var(--dim)">Authors not listed</span>';
   return raw.split(/,\s*/).map(name => {
-    const isFb = name.includes("(Flashbots)");
     const clean = esc(name.replace(/\s*\(Flashbots\)/,"").trim());
-    return isFb ? `<span class="fb">${clean}</span>` : clean;
+    const fb = name.includes("(Flashbots)") ? " fb" : "";
+    return `<button type="button" class="author${fb}" title="Show work by ${clean}">${clean}</button>`;
   }).join(", ");
 }
 
+// Venue line: the venue if peer-reviewed, the date, then where to read it.
+function renderMeta(p){
+  const parts = reviewed(p) ? [`<span class="venue">${esc(p.venue)}</span>`] : [];
+  parts.push(`<span>${stamp(p.date)}</span>`);
+  for(const u of [p.url, p.also].filter(Boolean))
+    parts.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(source(u))} ↗</a>`);
+  return parts.join("");
+}
+
 function matches(p, q){
-  if(active && p.category !== active) return false;
   if(!q) return true;
-  return (p.title + " " + p.authors + " " + p.category + " " + (p.venue || "")).toLowerCase().includes(q);
+  return [p.title, p.authors, p.venue, source(p.url), p.also && source(p.also)]
+    .join(" ").toLowerCase().includes(q);
+}
+
+// The search lives in the URL (?q=…), so a filtered view can be shared.
+function writeURL(){
+  const q = searchEl.value.trim();
+  history.replaceState(null, "", q ? `?${new URLSearchParams({q})}` : location.pathname);
 }
 
 function render(){
+  writeURL();
+  clearEl.hidden = !searchEl.value;
   const q = searchEl.value.trim().toLowerCase();
-  const rows = PUBS.filter(p => matches(p, q));
-
-  countEl.innerHTML = `<b>${rows.length}</b> / ${PUBS.length}`;
-
-  if(!rows.length){
-    listEl.innerHTML = `<p class="empty">No publications match that search. Try an author surname, or clear the category filter.</p>`;
+  const pubs = PUBS.filter(p => matches(p, q));
+  countEl.textContent = `${pubs.length} of ${PUBS.length}`;
+  if(!pubs.length){
+    listEl.innerHTML = `<p class="empty">Nothing matches that search. Try an author's surname.</p>`;
     return;
   }
-
-  let html = "", year = null;
-  for(const p of rows){
+  const byYear = new Map();
+  for(const p of pubs){
     const y = p.date.slice(0,4);
-    if(y !== year){
-      year = y;
-      html += `<div class="yearmark"><span>${y}</span><hr></div>`;
-    }
-    html += `<article class="entry">
-      <div class="stamp">${stamp(p.date)}</div>
-      <div class="body">
-        <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
+    if(!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(p);
+  }
+  let html = "";
+  for(const [y, ps] of byYear){
+    html += `<section class="year" aria-label="${y}"><h2 class="y">${y}</h2><ol class="rows">`;
+    for(const p of ps) html += `<li class="row">
+        <p class="meta">${renderMeta(p)}</p>
+        <h3 class="title"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
         <p class="authors">${renderAuthors(p.authors)}</p>
-        <p class="meta">${esc(p.category)}${reviewed(p) ? ` <em>·</em> <span class="venue">${esc(p.venue)}</span>` : ""} <em>·</em> ${esc(host(p.url))}${p.also ? ` <em>·</em> <a href="${esc(p.also)}" target="_blank" rel="noopener">${["writings.flashbots.net","x.com"].includes(host(p.also)) ? "Long read" : "Paper"} ↗</a>` : ""}</p>
-      </div>
-    </article>`;
+      </li>`;
+    html += `</ol></section>`;
   }
   listEl.innerHTML = html;
 }
 
-function buildChips(){
-  const cats = [...new Set(PUBS.map(p => p.category))]
-    .sort((a,b) => PUBS.filter(p=>p.category===b).length - PUBS.filter(p=>p.category===a).length);
-
-  const mk = (label, value, n) => {
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.type = "button";
-    b.innerHTML = `${esc(label)} <i>${n}</i>`;
-    b.setAttribute("aria-pressed", String(active === value));
-    b.onclick = () => { active = (active === value) ? null : value; buildChips(); render(); };
-    return b;
-  };
-
-  chipsEl.innerHTML = "";
-  chipsEl.appendChild(mk("All", null, PUBS.length));
-  cats.forEach(c => chipsEl.appendChild(mk(c, c, PUBS.filter(p => p.category === c).length)));
+function syncTheme(){
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches);
+  themeEl.textContent = dark ? "light" : "dark";
+  themeEl.setAttribute("aria-pressed", String(dark));
+  return dark;
 }
+themeEl.onclick = () => {
+  const t = syncTheme() ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("theme", t); } catch(e) {}
+  syncTheme();
+};
+syncTheme();
+
+// the year labels stick just below the search bar
+const syncControlsH = () => document.documentElement.style.setProperty("--controls-h", controlsEl.offsetHeight + "px");
+syncControlsH();
+addEventListener("resize", syncControlsH);
 
 fetch("publications.json")
   .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     PUBS = data.sort((a,b) => b.date.localeCompare(a.date));
-    buildChips();
+    searchEl.value = new URLSearchParams(location.search).get("q") || "";
     render();
     const latest = PUBS[0].date.slice(0,4), oldest = PUBS[PUBS.length-1].date.slice(0,4);
-    document.getElementById("footnote").textContent =
-      `${PUBS.length} publications, ${oldest}–${latest}. Source: publications.yaml in github.com/flashbots/mev-research.`;
+    document.getElementById("footnote").innerHTML =
+      `${PUBS.length} publications, ${oldest}–${latest}. Source: <a href="https://github.com/flashbots/mev-research/blob/main/publications.yaml">publications.yaml</a> in flashbots/mev-research.`;
     searchEl.addEventListener("input", render);
+    clearEl.onclick = () => { searchEl.value = ""; render(); searchEl.focus(); };
+    listEl.addEventListener("click", e => {
+      const a = e.target.closest(".author");
+      if(!a) return;
+      searchEl.value = a.textContent;
+      render();
+      window.scrollTo({top: listEl.offsetTop - controlsEl.offsetHeight});
+    });
   })
   .catch(err => {
     listEl.innerHTML = `<p class="error">
       Couldn't load <code>publications.json</code> (${esc(err.message)}).<br><br>
-      If you're opening this file directly from your computer, browsers block that.
-      Run <code>python3 -m http.server</code> in this folder and visit
-      <code>localhost:8000</code> instead — or just push to GitHub Pages, where it works.
+      Run <code>python3 tools/build_publications.py</code>, then <code>python3 -m http.server -d docs</code>,
+      and visit <code>localhost:8000</code>.
     </p>`;
   });
 </script>
