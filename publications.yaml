@@ -523,3 +523,14 @@
   date: 2026-11-24
   authors: Bruno Mazorra (Flashbots), Burak Öz (Flashbots)
   url: https://ethresear.ch/t/do-bid-cancellations-matter/26287
+
+- category: Post
+  title: Flashbox and the December 2026 cryptography announcements
+  date: 2026-12-15
+  authors: Moe Mahhouk (Flashbots)
+  url: https://collective.flashbots.net/t/flashbox-and-the-december-2026-cryptography-announcements/6173
+- category: Post
+  title: 'Intel TDX and the December 2026 cryptography announcements: what we know'
+  date: 2026-12-15
+  authors: Moe Mahhouk (Flashbots)
+  url: https://collective.flashbots.net/t/intel-tdx-and-the-december-2026-cryptography-announcements-what-we-know/6172
